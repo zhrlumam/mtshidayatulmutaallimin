@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Generator Berita — MTs Hidayatul Muta'allimin</title>
+    <link rel="shortcut icon" href="images/logo.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <style>
+        .gen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+        .gen-card { background: #fff; border-radius: 24px; padding: 28px; box-shadow: 0 14px 30px -18px rgba(18, 6, 13, 0.25); }
+        .gen-field { margin-bottom: 16px; }
+        .gen-field label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; color: #360124; }
+        .gen-field input, .gen-field select, .gen-field textarea {
+            width: 100%; padding: 10px 14px; border: 1px solid rgba(70, 2, 47, 0.18);
+            border-radius: 12px; font-family: inherit; font-size: 0.92rem; background: #fcf9fb;
+        }
+        .gen-field textarea { min-height: 90px; resize: vertical; }
+        .gen-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .gen-out { width: 100%; min-height: 220px; font-family: monospace; font-size: 0.82rem; padding: 12px; border-radius: 12px; border: 1px solid rgba(70, 2, 47, 0.18); background: #1c1018; color: #f8eef4; }
+        .gen-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        @media (max-width: 900px) { .gen-grid, .gen-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+
+<body>
+    <main class="section">
+        <div class="container">
+            <div class="section-head">
+                <span class="eyebrow">Alat Admin (Tanpa Database)</span>
+                <h1 class="section-title">Generator Berita &amp; Artikel</h1>
+                <p class="section-desc">Isi formulir di bawah untuk menghasilkan file HTML artikel baru dan data untuk <code>js/data-artikel.js</code>.</p>
+            </div>
+
+            <div class="gen-grid">
+                <form class="gen-card" id="genForm">
+                    <div class="gen-row">
+                        <div class="gen-field">
+                            <label for="fId">ID Artikel</label>
+                            <input id="fId" type="number" value="7" required>
+                        </div>
+                        <div class="gen-field">
+                            <label for="fSlug">Nama File HTML</label>
+                            <input id="fSlug" type="text" value="artikel7.html" required>
+                        </div>
+                    </div>
+                    <div class="gen-field">
+                        <label for="fJudul">Judul Lengkap Berita</label>
+                        <input id="fJudul" type="text" placeholder="Contoh: Peringatan Maulid Nabi Muhammad SAW 1446 H" required>
+                    </div>
+                    <div class="gen-row">
+                        <div class="gen-field">
+                            <label for="fTanggal">Tanggal (YYYY-MM-DD)</label>
+                            <input id="fTanggal" type="date" required>
+                        </div>
+                        <div class="gen-field">
+                            <label for="fKategori">Kategori</label>
+                            <select id="fKategori">
+                                <option value="Kegiatan">Kegiatan</option>
+                                <option value="Prestasi">Prestasi</option>
+                                <option value="Teknologi">Teknologi</option>
+                                <option value="Pengumuman">Pengumuman</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="gen-row">
+                        <div class="gen-field">
+                            <label for="fPenulis">Nama Penulis</label>
+                            <input id="fPenulis" type="text" value="Admin Madrasah" required>
+                        </div>
+                        <div class="gen-field">
+                            <label for="fFoto">Path Foto Utama</label>
+                            <input id="fFoto" type="text" value="images/home/artikel-1.jpg" required>
+                        </div>
+                    </div>
+                    <div class="gen-field">
+                        <label for="fRingkasan">Ringkasan Singkat (untuk kartu daftar berita)</label>
+                        <textarea id="fRingkasan" placeholder="1-2 kalimat ringkasan berita..."></textarea>
+                    </div>
+                    <div class="gen-field">
+                        <label for="fLead">Paragraf Pembuka (5W+1H)</label>
+                        <textarea id="fLead" placeholder="Apa, siapa, kapan, di mana, mengapa, dan bagaimana..."></textarea>
+                    </div>
+                    <div class="gen-field">
+                        <label for="fIsi">Isi Berita Utama</label>
+                        <textarea id="fIsi" placeholder="Detail lengkap jalannya kegiatan atau prestasi..."></textarea>
+                    </div>
+                    <div class="gen-field">
+                        <label for="fPenutup">Paragraf Penutup</label>
+                        <textarea id="fPenutup" placeholder="Harapan atau penutup berita..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Generate Kode Berita</button>
+                </form>
+
+                <div class="gen-card">
+                    <h3>1. Data untuk <code>js/data-artikel.js</code></h3>
+                    <p>Salin dan tempel di bagian paling atas array <code>window.DATA_ARTIKEL</code>:</p>
+                    <textarea id="outJs" class="gen-out" readonly></textarea>
+                    <div class="gen-actions">
+                        <button type="button" class="btn btn-outline-dark btn-sm" onclick="copyText('outJs')">Salin Data JS</button>
+                    </div>
+
+                    <hr style="margin: 22px 0; border: 0; border-top: 1px solid rgba(70,2,47,0.1);">
+
+                    <h3>2. Kode File HTML Baru</h3>
+                    <p>Simpan sebagai file <strong id="outFileLabel">artikel7.html</strong> di folder utama:</p>
+                    <textarea id="outHtml" class="gen-out" readonly></textarea>
+                    <div class="gen-actions">
+                        <button type="button" class="btn btn-outline-dark btn-sm" onclick="copyText('outHtml')">Salin Kode HTML</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function copyText(id) {
+            var el = document.getElementById(id);
+            el.select();
+            document.execCommand("copy");
+            alert("Kode berhasil disalin!");
+        }
+
+        function formatTanggalIndo(iso) {
+            if (!iso) return "";
+            var bulan = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+            var parts = iso.split("-");
+            if (parts.length !== 3) return iso;
+            return parseInt(parts[2], 10) + " " + bulan[parseInt(parts[1], 10) - 1] + " " + parts[0];
+        }
+
+        document.getElementById("fTanggal").valueAsDate = new Date();
+
+        document.getElementById("genForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var id = parseInt(document.getElementById("fId").value, 10) || 7;
+            var slug = document.getElementById("fSlug").value.trim() || ("artikel" + id + ".html");
+            var judul = document.getElementById("fJudul").value.trim();
+            var tanggal = document.getElementById("fTanggal").value;
+            var tanggalTampil = formatTanggalIndo(tanggal);
+            var kategori = document.getElementById("fKategori").value;
+            var penulis = document.getElementById("fPenulis").value.trim();
+            var foto = document.getElementById("fFoto").value.trim();
+            var ringkasan = document.getElementById("fRingkasan").value.trim();
+            var lead = document.getElementById("fLead").value.trim();
+            var isi = document.getElementById("fIsi").value.trim();
+            var penutup = document.getElementById("fPenutup").value.trim();
+
+            document.getElementById("outFileLabel").textContent = slug;
+
+            var jsObj = {
+                id: id,
+                judul: judul,
+                slug: slug,
+                tanggal: tanggal,
+                tanggalTampil: tanggalTampil,
+                kategori: kategori,
+                penulis: penulis,
+                ringkasan: ringkasan,
+                foto: foto,
+                alt: judul,
+                status: "published"
+            };
+            document.getElementById("outJs").value = JSON.stringify(jsObj, null, 4) + ",";
+
+            var html = '<!DOCTYPE html>\n<html lang="id">\n<head>\n' +
+                '    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+                '    <meta name="description" content="' + ringkasan + '">\n    <meta name="theme-color" content="#46022f">\n' +
+                '    <title>' + judul + ' — Artikel MTs Hidayatul Muta\'allimin</title>\n' +
+                '    <link rel="shortcut icon" href="images/logo.png" type="image/png">\n' +
+                '    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">\n' +
+                '    <link rel="stylesheet" href="css/home.css">\n    <link rel="stylesheet" href="css/pages.css">\n' +
+                '</head>\n<body>\n<main id="main">\n' +
+                '    <section class="page-hero"><div class="container">\n' +
+                '        <nav class="breadcrumb"><a href="index.html">Home</a> / <a href="artikel.html">Artikel</a> / <span>' + judul + '</span></nav>\n' +
+                '        <div class="page-hero-panel"><div class="page-hero-copy">\n' +
+                '            <span class="hero-eyebrow">' + kategori + '</span>\n' +
+                '            <h1 class="page-hero-title">' + judul + '</h1>\n' +
+                '            <p class="page-hero-lead">Ditulis oleh ' + penulis + ' · ' + tanggalTampil + '</p>\n' +
+                '        </div></div>\n    </div></section>\n' +
+                '    <section class="section"><div class="container"><div class="article-layout">\n' +
+                '        <article class="article-card">\n' +
+                '            <figure class="article-hero-media"><img src="' + foto + '" alt="' + judul + '"></figure>\n' +
+                '            <div class="article-meta-bar">\n' +
+                '                <span class="article-meta-item"><i class="fas fa-user"></i> <span>' + penulis + '</span></span>\n' +
+                '                <span class="article-meta-item"><i class="fas fa-tag"></i> <span>' + kategori + '</span></span>\n' +
+                '                <span class="article-meta-item"><i class="fas fa-calendar"></i> <time datetime="' + tanggal + '">' + tanggalTampil + '</time></span>\n' +
+                '            </div>\n' +
+                '            <div class="article-prose">\n' +
+                '                <p>' + lead + '</p>\n' +
+                '                <p>' + isi + '</p>\n' +
+                '                <p>' + penutup + '</p>\n' +
+                '            </div>\n' +
+                '            <div class="article-nav"><a class="btn btn-outline-dark" href="artikel.html">Kembali ke Daftar Berita</a></div>\n' +
+                '        </article>\n' +
+                '        <aside class="article-sidebar"><div class="sidebar-card"><h3>Bagikan Artikel</h3>\n' +
+                '            <div class="share-list" data-share-bar data-share-title="' + judul + '">\n' +
+                '                <a id="share-wa" class="share-btn" href="#" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>\n' +
+                '                <a id="share-fb" class="share-btn" href="#" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>\n' +
+                '            </div>\n        </div></aside>\n' +
+                '    </div></div></section>\n</main>\n' +
+                '<script src="js/home.js"><\/script>\n<script src="js/pages.js"><\/script>\n</body>\n</html>';
+
+            document.getElementById("outHtml").value = html;
+        });
+    </script>
+</body>
+
+</html>

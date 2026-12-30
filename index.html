@@ -1,507 +1,676 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=7">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <meta name="keywords" content="">
-    <meta name="description" content="">
+    <meta name="description"
+        content="Website resmi MTs Hidayatul Muta'allimin Bugoharjo, Pucuk, Lamongan. Madrasah yang mengedepankan nilai agama, akhlak mulia, ilmu pengetahuan, dan teknologi.">
+    <meta name="theme-color" content="#46022f">
+    <title>MTs Hidayatul Muta'allimin Bugoharjo â€” Berilmu, Beriman, Berakhlak Mulia</title>
 
-    <title>MTS Hidayatul Muta'allimin</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
+    <link rel="shortcut icon" href="images/logo.png" type="image/png">
 
-    <!-- font awesome -->
+    <!-- Fonts: Plus Jakarta Sans (closest open-source match to Clay's rounded humanist display type) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
         integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        crossorigin="anonymous" referrerpolicy="no-referrer">
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/js/all.min.js"
-        integrity="sha512-RXf+QSDCUQs5uwRKaDoXt55jygZZm2V++WUZduaU/Ui/9EGp3f/2KZVahFZBKGH0s774sd3HmrhUy+SgOFQLVQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- Homepage styles (Clay design system) -->
+    <link rel="stylesheet" href="css/home.css?v=2">
 
-
-    <!-- boot -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css"
-        integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l" crossorigin="anonymous">
-
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
-        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
-        crossorigin="anonymous"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-Piv4xVNRyMGpqkS2by6br4gNJ7DXjqk09RmUpJ8jgGtD7zP9yug3goQfGII0yAns"
-        crossorigin="anonymous"></script>
-
-
-    <!-- lightslider -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightslider/1.1.6/css/lightslider.css"
-        integrity="sha512-+1GzNJIJQ0SwHimHEEDQ0jbyQuglxEdmQmKsu8KI7QkMPAnyDrL9TAnVyLPEttcTxlnLVzaQgxv2FpLCLtli0A=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightslider/1.1.6/js/lightslider.min.js"
-        integrity="sha512-Gfrxsz93rxFuB7KSYlln3wFqBaXUc1jtt3dGCp+2jTb563qYvnUBM/GP2ZUtRC27STN/zUamFtVFAIsRFoT6/w=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        document.documentElement.classList.add("js");
+    </script>
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg navbar-light  navbarHome fixed-top">
-        <div class="container">
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
 
-            <a class="navbar-brand" href="#">
-                <img src="images/logo.png" alt="Logo SMK N 2 Purbalingga">
-                <h1>MTS Hidayatul <br>Muta'allimin Bugoharjo</h1>
+    <!-- ================= HEADER ================= -->
+    <header class="site-header" id="siteHeader">
+        <nav class="nav container" aria-label="Navigasi utama">
+            <a class="brand" href="index.html" aria-label="MTs Hidayatul Muta'allimin Bugoharjo â€” Beranda">
+                <span class="brand-mark">
+                    <img src="images/logo.png" alt="" width="40" height="40">
+                </span>
+                <span class="brand-text">
+                    <strong>MTs Hidayatul Muta'allimin</strong>
+                    <small>Bugoharjo · Pucuk · Lamongan</small>
+                </span>
             </a>
 
-            <button class="navbar-toggler hamburger" type="button" data-toggle="collapse"
-                data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
+            <button class="nav-toggle" id="navToggle" type="button" aria-controls="primaryMenu" aria-expanded="false"
+                aria-label="Buka menu navigasi">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+                <i class="fas fa-times" aria-hidden="true"></i>
             </button>
 
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav mr-auto ml-auto">
-                    <li class="nav-item active">
-                        <a class="nav-link" href="index.html">Home</a>
-                    </li>
-
-                    <li class="nav-item active">
-                        <a class="nav-link" href="galeri.html">Galeri</a>
-                    </li>
-
-                    <li class="nav-item active">
-                        <a class="nav-link" href="artikel.html">Artikel</a>
-                    </li>
-
-                    <li class="nav-item active">
-                        <a href="#" class="nav-link dropdown-toggle" id="dropdownMenuLink" role="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            More
-                        </a>
-
-                        <div class="dropdown-menu" aria-labelledby="dropdownMenuOffset">
-                            <a class="dropdown-item" href="ekstrakulikuler.html">Ekstrakulikuler</a>
-                            <div class="dropdown-divider"></div>
-                            <a class="dropdown-item" href="kontak.html">Contact Us</a>
-                        </div>
-                    </li>
+            <div class="nav-panel" id="primaryMenu">
+                <ul class="nav-links">
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="#artikel">Artikel</a></li>
+                    <li><a href="galeri.html">Galeri</a></li>
+                    <li><a href="ekstrakulikuler.html">Ekstrakurikuler</a></li>
+                    <li><a href="prestasi.html">Prestasi</a></li>
+                    <li><a href="informasi.html">Informasi</a></li>
+                    <li><a href="kontak.html">Kontak</a></li>
                 </ul>
-                <form class="form-inline my-2 my-lg-0">
-
-                    <input class="form-control sm-2" type="search" placeholder="Cari Artikel" aria-label="Search">
-
-                    <button class="btn btn-primary sm-0" type="submit">
-                        <i class="fas fa-search"></i>
-                    </button>
-
-                </form>
+                <a class="btn btn-primary btn-sm" href="ppdb.html">PPDB
+                    <i class="fas fa-arrow-right icon icon--arrow" aria-hidden="true"></i>
+                </a>
             </div>
+        </nav>
+    </header>
 
-        </div>
-    </nav>
+    <main id="main">
+        <!-- ================= HERO ================= -->
+        <section class="hero" aria-labelledby="heroTitle">
+            <div class="container">
+                <div class="hero-panel">
+                    <div class="hero-copy">
+                        <h1 class="hero-title" id="heroTitle">
+                            Tumbuh dalam <em>imtaq</em>, unggul dalam <em>iptek</em>, berakhlak mulia.
+                        </h1>
+                        <p class="hero-lead">
+                            MTs Hidayatul Muta'allimin Bugoharjo menghadirkan pendidikan menengah yang memadukan nilai
+                            keislaman, prestasi akademik, dan keterampilan hidup sebagai bekal masa depan siswa.
+                        </p>
 
+                        <div class="hero-actions">
+                            <a class="btn btn-light" href="#profil">
+                                Profil Madrasah
+                                <i class="fas fa-arrow-right icon icon--arrow" aria-hidden="true"></i>
+                            </a>
+                            <a class="btn btn-ghost" href="kontak.html">Hubungi Kami</a>
+                        </div>
 
-
-
-    <ul id="autoWidth" class="cs-hidden">
-        <li class="item-a">
-            <section class="slideshow">
-                <img class="satu" src="images/banner-shd.png" alt="Team Work">
-                <div class="shadow"></div>
-                <div class="container">
-                    <div class="mainText">
-                        <div class="garis"></div>
-                        <h3>Our Values</h3>
-                        <h1>TEAMWORK</h1>
                     </div>
 
-                    <h3>Teamwork In Our Endeavours</h3>
-                </div>
-            </section>
-        </li>
+                    <div class="hero-visual">
+                        <div class="hero-stage" id="heroSlider" role="region" aria-roledescription="carousel"
+                            aria-label="Dokumentasi kegiatan siswa">
+                            <div class="hero-slider">
+                                <figure class="hero-slide is-active" aria-hidden="false">
+                                    <img src="images/home/hero-1.jpg" alt="Siswa dan pembina Pramuka Nawasena Scout berfoto dengan piala kejuaraan"
+                                        width="1400" height="704" fetchpriority="high">
+                                    <figcaption class="hero-caption">
+                                        <span>Prestasi</span>
+                                        <strong>Juara Umum Semar Competition 2023</strong>
+                                    </figcaption>
+                                </figure>
+                                <figure class="hero-slide" aria-hidden="true">
+                                    <img src="images/home/hero-2.jpg" alt="Kegiatan pramuka siswa MTs Hidayatul Muta'allimin"
+                                        width="1400" height="966" loading="lazy">
+                                    <figcaption class="hero-caption">
+                                        <span>Pramuka</span>
+                                        <strong>Nawasena Scout di Event Galaksi</strong>
+                                    </figcaption>
+                                </figure>
+                                <figure class="hero-slide" aria-hidden="true">
+                                    <img src="images/home/hero-4.jpg" alt="Kegiatan Masa Ta'aruf Siswa Madrasah (MATSAMA) di MTs Hidayatul Muta'allimin"
+                                        width="1400" height="1054" loading="lazy">
+                                    <figcaption class="hero-caption">
+                                        <span>Kegiatan</span>
+                                        <strong>Masa Ta'aruf Siswa Madrasah (MATSAMA)</strong>
+                                    </figcaption>
+                                </figure>
+                            </div>
 
-        <li class="item-a">
-            <section class="slideshow">
-                <img class="dua" src="images/banner-shd.png" alt="Team Work">
-                <div class="shadow"></div>
-                <div class="container">
-                    <div class="mainText">
-                        <div class="garis"></div>
-                        <h3>Our Values</h3>
-                        <h1>humility</h1>
+                            <div class="hero-dots" role="tablist" aria-label="Pilih foto dokumentasi">
+                                <button class="hero-dot is-active" type="button" aria-label="Tampilkan foto 1: Semar Competition 2023"
+                                    aria-current="true"></button>
+                                <button class="hero-dot" type="button" aria-label="Tampilkan foto 2: Event Galaksi Pramuka"
+                                    aria-current="false"></button>
+                                <button class="hero-dot" type="button" aria-label="Tampilkan foto 3: MATSAMA"
+                                    aria-current="false"></button>
+                            </div>
+
+                            <div class="hero-float hero-float--top" aria-hidden="true">
+                                <span class="hero-float-icon"><i class="fas fa-trophy"></i></span>
+                                <span>
+                                    <strong>Prestasi Membanggakan</strong>
+                                    <small>Pramuka &amp; Pencak Silat</small>
+                                </span>
+                            </div>
+
+                            <div class="hero-float hero-float--bottom" aria-hidden="true">
+                                <span class="hero-float-icon"><i class="fas fa-users"></i></span>
+                                <span>
+                                    <strong>6 Ekstrakurikuler</strong>
+                                    <small>Wadah bakat &amp; minat siswa</small>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PROFIL / SAMBUTAN ================= -->
+        <section class="section" id="profil" aria-labelledby="profilTitle">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-photo reveal">
+                        <div class="about-frame">
+                            <img src="images/home/kepala-madrasah.jpg" alt="Kepala MTs Hidayatul Muta'allimin Bugoharjo"
+                                width="895" height="900" loading="lazy">
+                        </div>
+                        <div class="about-badge">
+                            <span class="about-badge-icon"><i class="fas fa-user-tie" aria-hidden="true"></i></span>
+                            <span>
+                                <strong>Kepala Madrasah</strong>
+                                <small>MTs Hidayatul Muta'allimin Bugoharjo</small>
+                            </span>
+                        </div>
                     </div>
 
-                    <h3>Humility In Our Accomplishments</h3>
-                </div>
-            </section>
-        </li>
+                    <div class="about-copy reveal">
+                        <span class="eyebrow">Profil Madrasah</span>
+                        <h2 class="section-title" id="profilTitle">Selamat datang di MTs Hidayatul Muta'allimin
+                            Bugoharjo.</h2>
+                        <p>
+                            MTs Hidayatul Muta'allimin Bugoharjo adalah sekolah menengah yang mengedepankan aspek
+                            agama, akhlak, dan teknologi. Kami percaya bahwa pendidikan terbaik lahir dari lingkungan
+                            yang hangat, disiplin, dan saling menghargai.
+                        </p>
+                        <p>
+                            Melalui pembelajaran yang bermutu, pembiasaan ibadah, serta beragam kegiatan
+                            ekstrakurikuler, kami mendampingi siswa untuk tumbuh menjadi pribadi yang berilmu,
+                            terampil, dan berakhlak mulia.
+                        </p>
 
-        <li class="item-a">
-            <section class="slideshow">
-                <img class="tiga" src="images/banner-shd.png" alt="Team Work">
-                <div class="shadow"></div>
-                <div class="container">
-                    <div class="mainText">
-                        <div class="garis"></div>
-                        <h3>Our Values</h3>
-                        <h1>Respect</h1>
+                        <div class="value-grid">
+                            <article class="value-card">
+                                <span class="value-icon"><i class="fas fa-mosque" aria-hidden="true"></i></span>
+                                <div>
+                                    <h3>Nilai Keislaman</h3>
+                                    <p>Pembiasaan ibadah dan akhlak mulia dalam keseharian madrasah.</p>
+                                </div>
+                            </article>
+                            <article class="value-card">
+                                <span class="value-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></span>
+                                <div>
+                                    <h3>Akademik &amp; Teknologi</h3>
+                                    <p>Proses belajar bermutu yang mengarah pada kecakapan hidup.</p>
+                                </div>
+                            </article>
+                            <article class="value-card">
+                                <span class="value-icon"><i class="fas fa-medal" aria-hidden="true"></i></span>
+                                <div>
+                                    <h3>Prestasi &amp; Bakat</h3>
+                                    <p>Pembinaan bakat siswa melalui kegiatan ekstrakurikuler.</p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VISI & MISI ================= -->
+        <section class="section" id="visi-misi" aria-labelledby="visiTitle">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Arah &amp; Tujuan</span>
+                    <h2 class="section-title" id="visiTitle">Visi dan misi madrasah</h2>
+                    <p class="section-desc">
+                        Landasan yang membimbing setiap langkah pendidikan di MTs Hidayatul Muta'allimin Bugoharjo.
+                    </p>
+                </div>
+
+                <div class="visi-grid">
+                    <article class="visi-card reveal">
+                        <span class="pill-label"><i class="fas fa-bullseye" aria-hidden="true"></i> Visi</span>
+                        <blockquote class="visi-quote">
+                            â€œBerkualitas dalam <em>imtaq</em> dan <em>iptek</em> serta berakhlak mulia.â€
+                        </blockquote>
+                        <p class="visi-foot">Visi MTs Hidayatul Muta'allimin Bugoharjo</p>
+                    </article>
+
+                    <article class="misi-card reveal">
+                        <div class="misi-head">
+                            <span class="pill-label pill-label--ink"><i class="fas fa-tasks" aria-hidden="true"></i>
+                                Misi</span>
+                            <p>Langkah nyata mewujudkan visi madrasah</p>
+                        </div>
+                        <ol class="misi-list">
+                            <li>
+                                <span class="misi-num">1</span>
+                                <p>Mengantarkan peserta didik untuk memiliki kemantapan aqidah dan berakhlak mulia.</p>
+                            </li>
+                            <li>
+                                <span class="misi-num">2</span>
+                                <p>Menyelenggarakan proses belajar mengajar yang bermutu dan mengarah kepada kecakapan
+                                    hidup (life skill) guna menghasilkan lulusan yang terampil dan berprestasi.</p>
+                            </li>
+                            <li>
+                                <span class="misi-num">3</span>
+                                <p>Menciptakan lingkungan madrasah yang bersih, sehat, rapi, indah, nyaman, mempesona
+                                    dan berbudaya Islami.</p>
+                            </li>
+                            <li>
+                                <span class="misi-num">4</span>
+                                <p>Melaksanakan program bimbingan belajar secara efektif dan efisien guna pengembangan
+                                    bakat peserta didik secara optimal.</p>
+                            </li>
+                            <li>
+                                <span class="misi-num">5</span>
+                                <p>Menyediakan sarana dan prasarana pendidikan yang cukup untuk bidang agama, olahraga,
+                                    dan seni budaya.</p>
+                            </li>
+                        </ol>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FASILITAS ================= -->
+        <section class="section" id="fasilitas" aria-labelledby="fasilitasTitle">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Sarana &amp; Prasarana</span>
+                    <h2 class="section-title" id="fasilitasTitle">Fasilitas untuk belajar, beribadah, dan berkembang.
+                    </h2>
+                    <p class="section-desc">
+                        Lingkungan madrasah yang mendukung kegiatan akademik, pembinaan karakter, serta aktivitas
+                        siswa sehari-hari.
+                    </p>
+                </div>
+
+                <div class="facility-grid">
+                    <article class="facility-card facility-card--wide facility-card--tall reveal">
+                        <img src="images/home/fasilitas-lab.jpg" alt="Lab komputer MTs Hidayatul Muta'allimin"
+                            width="900" height="676" loading="lazy">
+                        <div class="facility-body">
+                            <span class="facility-tag">01 · Praktik</span>
+                            <h3>Lab Komputer</h3>
+                            <p>Ruang praktik untuk pembelajaran teknologi informasi dan komputer.</p>
+                        </div>
+                    </article>
+
+                    <article class="facility-card facility-card--tall reveal">
+                        <img src="images/home/fasilitas-musholah.jpg" alt="Musholah MTs Hidayatul Muta'allimin"
+                            width="900" height="426" loading="lazy">
+                        <div class="facility-body">
+                            <span class="facility-tag">02 · Ibadah</span>
+                            <h3>Musholah</h3>
+                            <p>Tempat beribadah dan pembinaan keislaman siswa.</p>
+                        </div>
+                    </article>
+
+                    <article class="facility-card reveal">
+                        <img src="images/home/fasilitas-ruangkelas.jpg" alt="Ruang kelas MTs Hidayatul Muta'allimin"
+                            width="900" height="405" loading="lazy">
+                        <div class="facility-body">
+                            <span class="facility-tag">03 · Belajar</span>
+                            <h3>Ruang Kelas</h3>
+                            <p>Ruang belajar yang nyaman untuk kegiatan pembelajaran.</p>
+                        </div>
+                    </article>
+
+                    <article class="facility-card reveal">
+                        <img src="images/home/fasilitas-halaman.jpg" alt="Halaman MTs Hidayatul Muta'allimin"
+                            width="900" height="675" loading="lazy">
+                        <div class="facility-body">
+                            <span class="facility-tag">04 · Aktivitas</span>
+                            <h3>Halaman</h3>
+                            <p>Area terbuka untuk upacara, olahraga, dan kegiatan siswa.</p>
+                        </div>
+                    </article>
+
+                    <article class="facility-card reveal">
+                        <img src="images/home/fasilitas-gedung.jpg" alt="Gedung MTs Hidayatul Muta'allimin"
+                            width="900" height="900" loading="lazy">
+                        <div class="facility-body">
+                            <span class="facility-tag">05 · Madrasah</span>
+                            <h3>Gedung</h3>
+                            <p>Bangunan utama yang menaungi seluruh kegiatan madrasah.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= EKSTRAKURIKULER ================= -->
+        <section class="section" id="ekstrakurikuler" aria-labelledby="eskulTitle">
+            <div class="container">
+                <div class="eskul-band reveal">
+                    <div class="eskul-copy">
+                        <span class="eyebrow">Ekstrakurikuler</span>
+                        <h2 class="section-title" id="eskulTitle">Ruang tumbuh untuk bakat dan minat siswa.</h2>
+                        <p class="section-desc">
+                            Kegiatan ekstrakurikuler menjadi wadah siswa mengasah keterampilan, kepemimpinan, dan
+                            kerja sama di luar jam pelajaran.
+                        </p>
+                        <div class="section-cta">
+                            <a class="btn btn-outline" href="ekstrakulikuler.html">
+                                Lihat Ekstrakurikuler
+                                <i class="fas fa-arrow-right icon icon--arrow" aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </div>
 
-                    <h3>Respect For One Another</h3>
-                </div>
-            </section>
-        </li>
-        <!-- 
-        <li class="item-a">
-            <section class="slideshow">
-                <img class="empat" src="images/banner-shd.png" alt="Team Work">
-                <div class="shadow"></div>
-                <div class="container">
-                    <div class="mainText">
-                        <div class="garis"></div>
-                        <h3>Our Values</h3>
-                        <h1>integrity</h1>
+                    <div class="eskul-grid">
+                        <a class="eskul-tile eskul-tile--pink" href="eskulbanjari.html">
+                            <span class="eskul-tile-top">
+                                <span class="eskul-icon"><i class="fas fa-drum" aria-hidden="true"></i></span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </span>
+                            <span>
+                                <strong>Al-Banjari</strong>
+                                <small>Seni musik islami</small>
+                            </span>
+                        </a>
+                        <a class="eskul-tile eskul-tile--peach" href="eskulfutsal.html">
+                            <span class="eskul-tile-top">
+                                <span class="eskul-icon"><i class="fas fa-futbol" aria-hidden="true"></i></span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </span>
+                            <span>
+                                <strong>Futsal</strong>
+                                <small>Olahraga &amp; kerja sama tim</small>
+                            </span>
+                        </a>
+                        <a class="eskul-tile eskul-tile--lavender" href="eskuljurnalistik.html">
+                            <span class="eskul-tile-top">
+                                <span class="eskul-icon"><i class="fas fa-pen-nib" aria-hidden="true"></i></span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </span>
+                            <span>
+                                <strong>Jurnalistik</strong>
+                                <small>Menulis &amp; berkarya</small>
+                            </span>
+                        </a>
+                        <a class="eskul-tile eskul-tile--ochre" href="eskulpk.html">
+                            <span class="eskul-tile-top">
+                                <span class="eskul-icon"><i class="fas fa-shield-alt" aria-hidden="true"></i></span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </span>
+                            <span>
+                                <strong>PK</strong>
+                                <small>Kepedulian &amp; kedisiplinan</small>
+                            </span>
+                        </a>
+                        <a class="eskul-tile eskul-tile--teal" href="eskulpramuka.html">
+                            <span class="eskul-tile-top">
+                                <span class="eskul-icon"><i class="fas fa-campground" aria-hidden="true"></i></span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </span>
+                            <span>
+                                <strong>Pramuka</strong>
+                                <small>Kepemimpinan &amp; kemandirian</small>
+                            </span>
+                        </a>
+                        <a class="eskul-tile eskul-tile--sky" href="eskulsilat.html">
+                            <span class="eskul-tile-top">
+                                <span class="eskul-icon"><i class="fas fa-hand-rock" aria-hidden="true"></i></span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </span>
+                            <span>
+                                <strong>Pencak Silat</strong>
+                                <small>Seni bela diri</small>
+                            </span>
+                        </a>
                     </div>
-
-                    <h3>Integrity In Our Relationships</h3>
                 </div>
-            </section>
-        </li> -->
+            </div>
+        </section>
 
-        <!-- <li class="item-a">
-            <section class="slideshow">
-                <img class="lima" src="images/banner-shd.png" alt="Team Work">
-                <div class="shadow"></div>
-                <div class="container">
-                    <div class="mainText">
-                        <div class="garis"></div>
-                        <h3>Our Values</h3>
-                        <h1>commitment</h1>
+        <!-- ================= ARTIKEL ================= -->
+        <section class="section" id="artikel" aria-labelledby="artikelTitle">
+            <div class="container">
+                <div class="articles-head reveal">
+                    <div class="section-head">
+                        <span class="eyebrow">Kabar Madrasah</span>
+                        <h2 class="section-title" id="artikelTitle">Artikel terbaru</h2>
                     </div>
-
-                    <h3>Commitment To The Work We Undertake</h3>
-                </div>
-            </section>
-        </li> -->
-
-
-        <!-- <li class="item-a">
-            <section class="slideshow">
-                <img class="enam" src="images/banner-shd.png" alt="Team Work">
-                <div class="shadow"></div>
-                <div class="container">
-                    <div class="mainText">
-                        <div class="garis"></div>
-                        <h3>Our Values</h3>
-                        <h1>excellence</h1>
+                    <div class="articles-tools">
+                        <div class="search-box">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                            <label class="visually-hidden" for="articleSearch">Cari artikel</label>
+                            <input id="articleSearch" type="search" placeholder="Cari artikel..." autocomplete="off">
+                        </div>
+                        <a class="btn btn-outline btn-sm" href="artikel.html">Semua Artikel</a>
                     </div>
-
-                    <h3>Excellence In Whatever We Do</h3>
                 </div>
-            </section>
-        </li> -->
 
-    </ul>
+                <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
 
+                <div class="articles-layout" id="articlesLayout">
+                    <article class="post-card post-card--featured reveal" data-article="Sekolah MTS Hidayatul Muta'allimin Bugoharjo Meraih Juara di Semar Competition 2023 prestasi pramuka Nawasena Scout">
+                        <a class="post-link" href="artikel1.html">
+                            <div class="post-media">
+                                <span class="post-tag">Prestasi</span>
+                                <img src="images/home/artikel-1.jpg" alt="Siswa MTs Hidayatul Muta'allimin meraih juara di Semar Competition 2023"
+                                    width="900" height="453" loading="lazy">
+                            </div>
+                            <div class="post-body">
+                                <div class="post-meta">
+                                    <i class="fas fa-user" aria-hidden="true"></i>
+                                    <span>Moch Zuhrul Umam</span>
+                                    <span class="dot" aria-hidden="true"></span>
+                                    <span>Prestasi</span>
+                                </div>
+                                <h3>Sekolah MTs Hidayatul Muta'allimin Bugoharjo Meraih Juara di Semar Competition 2023</h3>
+                                <p class="post-excerpt">
+                                    Nawasena Scout dari MTs Hidayatul Muta'allimin kembali menorehkan prestasi gemilang
+                                    dengan meraih berbagai penghargaan dalam ajang Semar Competition 2023 Lamongan,
+                                    Gresik, Bojonegoro, dan Tuban.
+                                </p>
+                                <span class="read-more">Baca selengkapnya <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                            </div>
+                        </a>
+                    </article>
 
+                    <div class="post-side">
+                        <article class="post-card reveal" data-article="Nawasena Scout dari MTS Hidayatul Muta'allimin Meraih Juara di Event Pramuka Galaksi pramuka juara umum kedua">
+                            <a class="post-link" href="artikel2.html">
+                                <div class="post-media">
+                                    <span class="post-tag">Pramuka</span>
+                                    <img src="images/home/artikel-2.jpg" alt="Kontingen Pramuka Nawasena Scout MTs Hidayatul Muta'allimin"
+                                        width="900" height="621" loading="lazy">
+                                </div>
+                                <div class="post-body">
+                                    <div class="post-meta">
+                                        <i class="fas fa-user" aria-hidden="true"></i>
+                                        <span>Moch Zuhrul Umam</span>
+                                    </div>
+                                    <h3>Nawasena Scout dari MTs Hidayatul Muta'allimin Meraih Juara di Event Pramuka Galaksi</h3>
+                                    <span class="read-more">Baca selengkapnya <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                                </div>
+                            </a>
+                        </article>
 
+                        <article class="post-card reveal" data-article="Prestasi Siswa MTS Hidayatul Muta'allimin di Kejuaraan Panda Cup II Se-Jawa Timur pencak silat">
+                            <a class="post-link" href="artikel3.html">
+                                <div class="post-media">
+                                    <span class="post-tag">Pencak Silat</span>
+                                    <img src="images/home/artikel-3.jpg" alt="Siswa MTs Hidayatul Muta'allimin mengikuti kejuaraan pencak silat"
+                                        width="900" height="562" loading="lazy">
+                                </div>
+                                <div class="post-body">
+                                    <div class="post-meta">
+                                        <i class="fas fa-user" aria-hidden="true"></i>
+                                        <span>Moch Zuhrul Umam</span>
+                                    </div>
+                                    <h3>Prestasi Siswa MTs Hidayatul Muta'allimin di Kejuaraan Panda Cup II Se-Jawa Timur</h3>
+                                    <span class="read-more">Baca selengkapnya <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                                </div>
+                            </a>
+                        </article>
 
+                        <article class="post-card reveal" data-article="Masa Ta'aruf Siswa Madrasah MATSAMA kegiatan siswa baru">
+                            <a class="post-link" href="artikel5.html">
+                                <div class="post-media">
+                                    <span class="post-tag">Kegiatan</span>
+                                    <img src="images/home/artikel-5.jpg" alt="Kegiatan Masa Ta'aruf Siswa Madrasah (MATSAMA)"
+                                        width="900" height="678" loading="lazy">
+                                </div>
+                                <div class="post-body">
+                                    <div class="post-meta">
+                                        <i class="fas fa-user" aria-hidden="true"></i>
+                                        <span>Moch Zuhrul Umam</span>
+                                    </div>
+                                    <h3>Masa Ta'aruf Siswa Madrasah (MATSAMA)</h3>
+                                    <span class="read-more">Baca selengkapnya <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                                </div>
+                            </a>
+                        </article>
 
+                        <article class="post-card reveal" data-article="Cara Membuat Blog di HP untuk Pemula Sampai Posting teknologi blogger">
+                            <a class="post-link" href="artikel4.html">
+                                <div class="post-media">
+                                    <span class="post-tag">Teknologi</span>
+                                    <img src="images/home/artikel-4.jpg" alt="Ilustrasi membuat blog di HP" width="300"
+                                        height="168" loading="lazy">
+                                </div>
+                                <div class="post-body">
+                                    <div class="post-meta">
+                                        <i class="fas fa-user" aria-hidden="true"></i>
+                                        <span>Moch Zuhrul Umam</span>
+                                    </div>
+                                    <h3>Cara Membuat Blog di HP untuk Pemula Sampai Posting</h3>
+                                    <span class="read-more">Baca selengkapnya <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                                </div>
+                            </a>
+                        </article>
+                    </div>
+                </div>
 
+                <div class="article-empty" id="articleEmpty" hidden>
+                    <strong>Artikel tidak ditemukan</strong>
+                    Coba gunakan kata kunci lain, atau lihat seluruh artikel di halaman Artikel.
+                </div>
+            </div>
+        </section>
 
-    <div class="sambutan">
-        <h1>WELCOME TO MTS</h1>
-        <p>
-            Mts hidayatul muta'allimin bugoharjo Sekolah Menengah <br> yang mengedepankan aspek agama, akhlak dan
-            teknologi.
-        </p>
-    </div>
+        <!-- ================= CTA ================= -->
+        <section class="section" aria-labelledby="ctaTitle">
+            <div class="container">
+                <div class="cta-panel reveal">
+                    <div class="cta-copy">
+                        <h2 id="ctaTitle">Siap menjadi bagian dari keluarga besar MTs Hidayatul Muta'allimin?</h2>
+                        <p>
+                            Sampaikan pertanyaan seputar madrasah, kegiatan siswa, atau informasi lainnya. Kami siap
+                            membantu Anda.
+                        </p>
+                    </div>
+                    <div class="cta-actions">
+                        <a class="btn btn-light" href="kontak.html">
+                            Hubungi Kami
+                            <i class="fas fa-arrow-right icon icon--arrow" aria-hidden="true"></i>
+                        </a>
+                        <a class="btn btn-ghost" href="galeri.html">Lihat Galeri</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
-
-    <div class="kepsek">
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
         <div class="container">
-            <img src="images/kepalasekolah.jpg" alt="Kepala MTS hidayatul muta'allimin">
-            <div class="visiMisi">
-
-                <div class="visi">
-                    <h5>Visi</h5>
-                    <h3>“Berkualitas dalam imtaq dan iptek serta berakhlak mulia”</h3>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html" aria-label="MTs Hidayatul Muta'allimin Bugoharjo â€” Beranda">
+                        <span class="brand-mark">
+                            <img src="images/logo.png" alt="" width="40" height="40" loading="lazy">
+                        </span>
+                        <span class="brand-text">
+                            <strong>MTs Hidayatul Muta'allimin</strong>
+                            <small>Bugoharjo · Pucuk · Lamongan</small>
+                        </span>
+                    </a>
+                    <p class="footer-about">
+                        Sekolah menengah yang mengedepankan aspek agama, akhlak, dan teknologi untuk membentuk
+                        generasi berilmu dan berakhlak mulia.
+                    </p>
+                    <div class="social-list">
+                        <a href="https://wa.me/6285172222263" aria-label="WhatsApp MTs Hidayatul Muta'allimin"
+                            target="_blank" rel="noopener">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.facebook.com/mtshidmutbugoharjo" aria-label="Facebook MTs Hidayatul Muta'allimin"
+                            target="_blank" rel="noopener">
+                            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.instagram.com/mtshmbugoharjo_official?igsh=MTk1bzZlbmxidjN6Ng=="
+                            aria-label="Instagram MTs Hidayatul Muta'allimin" target="_blank" rel="noopener">
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://youtube.com/@mtshmofficialcreator3656?si=86_9Jh2Mq712TToH"
+                            aria-label="YouTube MTs Hidayatul Muta'allimin" target="_blank" rel="noopener">
+                            <i class="fab fa-youtube" aria-hidden="true"></i>
+                        </a>
+                    </div>
                 </div>
 
-                <div class="misi">
-                    <h5>Misi</h5>
-                    <ul>
-                        <li>Mengantarkan peserta didik untuk memiliki kemantapan aqidah dan berakhlak mulia.</li>
-                        <li>Menyelenggarakan proses belajar mengajar yang bermutu dan mengarah kepada kecakapan hidup
-                            (life skill) guna menghasilkan lulusan yang terampil dan berprestasi.</li>
-                        <li>Menciptakan lingkungan madrasah yang bersih, sehat, rapi, indah, nyaman, mempesona dan
-                            berbudaya Islami.</li>
-                        <li>Melaksanakan program bimbingan belajar secara efektif dan efisien guna pengembangan bakat
-                            peserta didik secara optimal.</li>
-                        <li>Menyediakan sarana dan prasarana pendidikan yang cukup untuk bidang agama, olahraga, dan
-                            seni budaya.</li>
+                <nav aria-label="Tautan footer">
+                    <h4 class="footer-title">Navigasi</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="#profil">Profil</a>
+                        <a href="#fasilitas">Fasilitas</a>
+                        <a href="artikel.html">Artikel</a>
+                        <a href="galeri.html">Galeri</a>
+                        <a href="ekstrakulikuler.html">Ekstrakurikuler</a>
+                        <a href="kontak.html">Kontak</a>
+                    </div>
+                </nav>
+
+                <div>
+                    <h4 class="footer-title">Kontak</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="footer-contact-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span>
+                            <span>Jl. Ki Hajar Dewantoro No. 002, Bugoharjo, Kec. Pucuk, Kabupaten Lamongan, Jawa Timur
+                                62257</span>
+                        </li>
+                        <li>
+                            <span class="footer-contact-icon"><i class="fas fa-phone-alt" aria-hidden="true"></i></span>
+                            <span><a href="tel:+6282258387878">0822-5838-7878</a></span>
+                        </li>
+                        <li>
+                            <span class="footer-contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+                            <span><a href="mailto:mtshidmutbgh@gmail.com">mtshidmutbgh@gmail.com</a></span>
+                        </li>
                     </ul>
                 </div>
 
+                <div class="footer-card">
+                    <h4 class="footer-title">Ada Pertanyaan?</h4>
+                    <p>Ingin bertanya tentang madrasah? Tim kami siap membantu melalui WhatsApp.</p>
+                    <a class="btn btn-block" href="https://wa.me/6285172222263" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        Chat via WhatsApp
+                    </a>
+                </div>
             </div>
 
-        </div>
-    </div>
-
-
-    <!-- jurusan -->
-    <div class="jurusan">
-        <div class="container">
-            <h2>Fasilitas Mts hidmut</h2>
-
-            <div class="boxJurusan">
-
-                <div class="perBox">
-                    <img src="images/fasilitas/Lab.jpg" alt="lab">
-                    <h3>Lab komputer</h3>
-                </div>
-
-                <div class="perBox">
-                    <img src="images/fasilitas/musholah.jpg" alt="musholah">
-                    <h3>Musholah</h3>
-                </div>
-
-                <div class="perBox">
-                    <img src="images/fasilitas/halaman.jpeg" alt="halaman">
-                    <h3>halaman</h3>
-                </div>
-
-                <div class="perBox">
-                    <img src="images/fasilitas/ruangkelas.jpeg" alt="ruangkelas">
-                    <h3>ruang kelas</h3>
-                </div>
-
-                <!-- <div class="perBox">
-                    <img src="images/6.jpg" alt="AKUTANSI">
-                    <h3>Akutansi Keuangan & Lembaga</h3>
-                </div> -->
-
-
-                <div class="perBox">
-                    <img src="images/fasilitas/gedung.jpg" alt="gedung">
-                    <h3>Gedung</h3>
-                </div>
-
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear">2026</span> MTs Hidayatul Muta'allimin Bugoharjo. Seluruh hak cipta
+                    dilindungi.</p>
+                <p>Dikembangkan oleh <a href="#main">Team IT Hidmut</a></p>
             </div>
         </div>
-    </div>
+    </footer>
 
-
-    <div class="containerArtikelHome container">
-        <h2>Artikel Terbaru</h2>
-
-        <div class="artikelHome">
-            <a href="artikel1.html" class="text-decoration-none">
-                <div class="perArtikelHome">
-                    <img src="images/artikel1/foto2.jpg" alt="Foto Artikel">
-                    <h3>Sekolah MTS Hidayatul Muta'allimin Bugoharjo Meraih Juara di Semar Competition 2023</h3>
-                    <small>Di tulis oleh : <span>Moch zuhrul umam</span></small>
-                    <p>
-                        Nawasena Scout dari MTS Hidayatul Muta'allimin kembali menorehkan prestasi gemilang dengan
-                        meraih berbagai
-                        penghargaan dalam ajang Semar Competition 2023 Lamongan, Gresik, Bojonegoro, dan Tuban.
-                    </p>
-                </div>
-            </a>
-
-            <a href="artikel2.html" class="text-decoration-none">
-                <div class="perArtikelHome">
-
-                    <img src="images/artikel2/fotohome.JPG" alt="Foto Artikel">
-                    <h3>Nawasena Scout dari MTS Hidayatul Muta'allimin Meraih Juara di Event Pramuka
-                        Galaksi</h3>
-            </a>
-            <small>Di tulis oleh : <span>Moch zuhrul umam</span></small>
-            <p>
-                Kontingen Nawasena Scout dari MTS Hidayatul Muta'allimin berhasil meraih juara umum
-                kedua dalam event pramuka SMP/MTS se-Kabupaten Lamongan.
-
-        </div>
-
-
-        <a href="artikel3.html" class="text-decoration-none">
-            <div class="perArtikelHome">
-                <img src="images/artikel3/foto1.jpg" alt="Foto Artikel">
-                <h3>
-                    Prestasi Siswa MTS Hidayatul Muta'allimin di Kejuaraan Panda Cup II Se-Jawa Timur</h3>
-        </a>
-        <small>Di tulis oleh : <span>Moch zuhrul umam</span></small>
-        <p>
-            MTS Hidayatul Muta'allimin kembali menunjukkan prestasinya dalam bidang ekstrakurikuler. Kali ini, siswa
-            dari kelas 7 berhasil meraih juara dalam kejuaraan Pencak Silat
-        </p>
-    </div>
-    
-    <a href="artikel5.html" class="text-decoration-none">
-        <div class="perArtikelHome">
-            <img src="images/artikel5/foto1.jpg" alt="Foto Artikel">
-            <h3>Masa Ta'aruf Siswa Madrasah (MATSAMA)</h3>
+    <!-- Floating WhatsApp -->
+    <a class="wa-float" href="https://wa.me/6285172222263" target="_blank" rel="noopener"
+        aria-label="Chat dengan kami via WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        <span>Chat Kami</span>
     </a>
-    <small>Di tulis oleh : <span>Moch zuhrul umam</span></small>
-    <p>
-        MTs Hidayatul Muta'allimin Bugoharjo menyelenggarakan kegiatan Masa Ta'aruf Siswa Madrasah (MATSAMA) untuk
-        menyambut siswa baru tahun ajaran 2023/2024.
-    </p>
-    </div>
-    <a href="artikel4.html" class="text-decoration-none">
-        <div class="perArtikelHome">
-            <img src="images/artikel4/gambarhome.jpg" alt="Foto Artikel">
-            <h3>Cara Membuat Blog di HP untuk Pemula Sampai Posting</h3>
-    </a>
-    <small>Di tulis oleh : <span>Moch zuhrul umam</span></small>
-    <p>
-        Blogger atau yang lebih dikenal dengan Blogspot merupakan salah satu platform blog yang cukup
-        populer nih di kalangan pemula.
-    </p>
-    </div>
 
-    <!-- <a class="perArtikelHome">
-        <img src="images/1.jpg" alt="Foto Artikel">
-        <h3>Tutorial Login Laravel 8</h3>
-        <small>Di tulis oleh : <span>Rifki Romadhan</span></small>
-        <p>
-            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Corrupti quo, iure repellendus
-            explicabo
-            delectus quasi amet libero iusto sequi at.
-        </p>
-    </a> -->
-
-
-
-    </div>
-    </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <!-- sosmed icon -->
-    <div class="iconBox">
-       <a href="https://wa.me/6285172222263"
-           class="perIconBox wa">
-    <i class="fab fa-whatsapp"></i>
-</a>
-
-
-        <a href="https://www.facebook.com/mtshidmutbugoharjo" class="perIconBox fb">
-            <i class="fab fa-facebook-f"></i>
-        </a>
-
-        <a href="https://www.instagram.com/mtshmbugoharjo_official?igsh=MTk1bzZlbmxidjN6Ng==" class="perIconBox ig">
-            <i class="fab fa-instagram"></i>
-        </a>
-
-        <a href="https://youtube.com/@mtshmofficialcreator3656?si=86_9Jh2Mq712TToH" class="perIconBox yt">
-            <i class="fab fa-youtube"></i>
-        </a>
-
-        <a href="" class="perIconBox linkin">
-            <i class="fab fa-linkedin-in"></i>
-        </a>
-    </div>
-
-    <div class="footer">
-
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4">
-                    <h4 class="my-4 text-white text-center">Contact Us</h4>
-
-                    <div class="footerContactUs">
-
-                        <div class="perFooterContactUs">
-                            <i class="fas text-white fa-envelope"></i>
-                            <p class="text-white">mtshidmutbgh@gmail.com</p>
-                        </div>
-
-                        <div class="perFooterContactUs">
-                            <i class="fas text-white fa-phone-alt"></i>
-                            <p class="text-white">082258387878
-                            </p>
-                        </div>
-
-                        <div class="perFooterContactUs">
-                            <i class="fas text-white fa-road"></i>
-                            <p class="text-white">Jl. Ki Hajar Dewantoro No.002,, Bugoharjo, Kec. Pucuk, Kabupaten
-                                Lamongan, Jawa Timur 62257</p>
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-
-
-
-
-                <div class="col-md-4">
-                    <h4 class="my-4 text-center text-white">About</h4>
-                    <div class="footerAbout">
-                        <a href="artikel.html" class="text-white">Artikel</a>
-                        <a href="galeri.html" class="text-white">Galeri</a>
-                        <a href="kontak.html" class="text-white">Contact Us</a>
-                        <a href="ekstrakulikuler.html" class="text-white">Ekstrakulikuler</a>
-                    </div>
-                </div>
-
-
-                <div class="col-md-4 text-center">
-                    <h4 class="my-4 text-white">Newsletter</h4>
-                    <form>
-
-                        <div class="form-group">
-                            <input class="form-control" type="search" placeholder="Example@gmail.com"
-                                aria-label="Search">
-                            <button class="btn btn-primary btn-newsletter" type="submit">Kirim</button>
-                        </div>
-
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-
-
-
-
-
-
-
-
-
-
-    <div class="footerCopyright">
-        <p class="text-white">
-            <i class="far fa-copyright"></i>2024 By : <span>Team IT Hidmut
-        </p>
-    </div>
-
-
-
-
-    <script src="js/script.js"></script>
+    <script src="js/home.js"></script>
 </body>
 
 </html>

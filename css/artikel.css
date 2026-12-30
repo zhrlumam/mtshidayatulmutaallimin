@@ -1,0 +1,61 @@
+/* ---------- Pusat Berita & Artikel (css/artikel.css) ---------- */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.filter-chip {
+    appearance: none;
+    border: 1px solid rgba(70, 2, 47, 0.14);
+    background: #fff;
+    color: var(--ink-soft, #4b3a44);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 180ms ease;
+}
+
+.filter-chip:hover {
+    border-color: var(--plum, #46022f);
+    color: var(--plum, #46022f);
+}
+
+.filter-chip.is-active {
+    background: var(--plum, #46022f);
+    border-color: var(--plum, #46022f);
+    color: #fff;
+}
+
+.post-summary {
+    margin: 8px 0 14px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ink-soft, #5a4852);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.load-more-wrap {
+    margin-top: 28px;
+    text-align: center;
+}
+
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+@media (max-width: 720px) {
+    .articles-grid {
+        grid-template-columns: 1fr;
+    }
+}
