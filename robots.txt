@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /artikel-template.html
+Disallow: /generator-artikel.html
+
+Sitemap: https://mtshidayatulmutaallimin.vercel.app/sitemap.xml

@@ -221,3 +221,70 @@
         yearEl.textContent = String(new Date().getFullYear());
     }
 })();
+
+/* ---------- Facility Photo Lightbox (Home) ---------- */
+(function () {
+    "use strict";
+    var cards = document.querySelectorAll(".facility-card");
+    if (!cards.length) return;
+
+    var modal = document.createElement("div");
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.hidden = true;
+    modal.style.cssText = "position:fixed;inset:0;z-index:2000;background:rgba(18,6,13,0.86);display:flex;align-items:center;justify-content:center;padding:20px;";
+
+    var box = document.createElement("div");
+    box.style.cssText = "position:relative;max-width:760px;width:100%;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.45);";
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.setAttribute("aria-label", "Tutup foto");
+    closeBtn.textContent = "×";
+    closeBtn.style.cssText = "position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(18,6,13,0.72);color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:2;";
+
+    var img = document.createElement("img");
+    img.style.cssText = "width:100%;max-height:70vh;object-fit:cover;display:block;";
+
+    var caption = document.createElement("div");
+    caption.style.cssText = "padding:16px 22px;";
+    var titleEl = document.createElement("h3");
+    titleEl.style.cssText = "margin:0 0 4px;color:#46022f;";
+    var descEl = document.createElement("p");
+    descEl.style.cssText = "margin:0;font-size:0.92rem;color:#5a4852;";
+    caption.appendChild(titleEl);
+    caption.appendChild(descEl);
+
+    box.appendChild(closeBtn);
+    box.appendChild(img);
+    box.appendChild(caption);
+    modal.appendChild(box);
+    document.body.appendChild(modal);
+
+    function closeModal() {
+        modal.hidden = true;
+    }
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !modal.hidden) closeModal();
+    });
+
+    cards.forEach(function (card) {
+        card.style.cursor = "pointer";
+        card.addEventListener("click", function () {
+            var cardImg = card.querySelector("img");
+            var cardTitle = card.querySelector("h3");
+            var cardDesc = card.querySelector("p");
+            if (!cardImg) return;
+            img.src = cardImg.src;
+            img.alt = cardImg.alt || "";
+            titleEl.textContent = cardTitle ? cardTitle.textContent : "";
+            descEl.textContent = cardDesc ? cardDesc.textContent : "";
+            modal.hidden = false;
+        });
+    });
+})();

@@ -8,9 +8,12 @@
         if (!el || !Array.isArray(items)) return;
         el.textContent = "";
 
-        items.forEach(function (item) {
+        items.forEach(function (item, idx) {
             var card = document.createElement("div");
-            card.className = "sidebar-card";
+            card.className = "sidebar-card reveal";
+            setTimeout(function () {
+                card.classList.add("is-visible");
+            }, idx * 60);
 
             var h3 = document.createElement("h3");
             h3.textContent = item.judul;
@@ -52,7 +55,54 @@
         });
     }
 
-    renderList("pengumumanList", data.pengumuman, "pengumuman");
-    renderList("agendaList", data.agenda, "agenda");
-    renderList("unduhanList", data.unduhan, "unduhan");
+    var searchEl = document.getElementById("informasiSearch");
+    var filterEl = document.getElementById("informasiFilter");
+    var activeTab = "all";
+    var searchQuery = "";
+
+    function applyFilter() {
+        var q = searchQuery.trim().toLowerCase();
+        var sections = {
+            pengumuman: document.getElementById("pengumuman"),
+            agenda: document.getElementById("agenda"),
+            unduhan: document.getElementById("unduhan")
+        };
+
+        Object.keys(sections).forEach(function (key) {
+            var sec = sections[key];
+            if (!sec) return;
+            sec.hidden = activeTab !== "all" && activeTab !== key;
+        });
+
+        renderList("pengumumanList", (data.pengumuman || []).filter(function (i) {
+            return !q || [i.judul, i.deskripsi, i.tanggal].join(" ").toLowerCase().indexOf(q) !== -1;
+        }), "pengumuman");
+        renderList("agendaList", (data.agenda || []).filter(function (i) {
+            return !q || [i.judul, i.deskripsi, i.lokasi, i.tanggal].join(" ").toLowerCase().indexOf(q) !== -1;
+        }), "agenda");
+        renderList("unduhanList", (data.unduhan || []).filter(function (i) {
+            return !q || [i.judul, i.deskripsi].join(" ").toLowerCase().indexOf(q) !== -1;
+        }), "unduhan");
+    }
+
+    if (filterEl) {
+        filterEl.addEventListener("click", function (e) {
+            var btn = e.target.closest(".filter-chip");
+            if (!btn) return;
+            activeTab = btn.getAttribute("data-tab") || "all";
+            filterEl.querySelectorAll(".filter-chip").forEach(function (c) {
+                c.classList.toggle("is-active", c === btn);
+            });
+            applyFilter();
+        });
+    }
+
+    if (searchEl) {
+        searchEl.addEventListener("input", function () {
+            searchQuery = searchEl.value;
+            applyFilter();
+        });
+    }
+
+    applyFilter();
 })();

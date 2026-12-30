@@ -14,7 +14,51 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/artikel.css">
     <script>document.documentElement.classList.add("js");</script>
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://mtshidayatulmutaallimin.vercel.app/informasi.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Informasi — MTs Hidayatul Muta'allimin Bugoharjo">
+    <meta property="og:description" content="Pusat informasi resmi MTs Hidayatul Muta'allimin Bugoharjo: Pengumuman, Agenda Madrasah, dan Unduhan Dokumen.">
+    <meta property="og:url" content="https://mtshidayatulmutaallimin.vercel.app/informasi.html">
+    <meta property="og:image" content="https://mtshidayatulmutaallimin.vercel.app/images/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">
+{
+    "@context":  "https://schema.org",
+    "@graph":  [
+                   {
+                       "url":  "https://mtshidayatulmutaallimin.vercel.app/informasi.html",
+                       "name":  "Informasi, Pengumuman, dan Agenda",
+                       "isPartOf":  {
+                                        "url":  "https://mtshidayatulmutaallimin.vercel.app/",
+                                        "name":  "MTs Hidayatul Muta\u0027allimin Bugoharjo",
+                                        "@type":  "WebSite"
+                                    },
+                       "@type":  "WebPage"
+                   },
+                   {
+                       "@type":  "BreadcrumbList",
+                       "itemListElement":  [
+                                               {
+                                                   "position":  1,
+                                                   "name":  "Beranda",
+                                                   "item":  "https://mtshidayatulmutaallimin.vercel.app/",
+                                                   "@type":  "ListItem"
+                                               },
+                                               {
+                                                   "position":  2,
+                                                   "name":  "Informasi, Pengumuman, dan Agenda",
+                                                   "item":  "https://mtshidayatulmutaallimin.vercel.app/informasi.html",
+                                                   "@type":  "ListItem"
+                                               }
+                                           ]
+                   }
+               ]
+}
+    </script>
 </head>
 
 <body>
@@ -71,6 +115,26 @@
                         <span class="clay-tile clay-tile--pink"><i class="fas fa-bullhorn"></i></span>
                         <span class="clay-tile clay-tile--lavender"><i class="fas fa-calendar-alt"></i></span>
                         <span class="clay-tile clay-tile--peach"><i class="fas fa-file-download"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="padding-bottom: 0;">
+            <div class="container">
+                <div class="articles-head">
+                    <div class="articles-tools">
+                        <div class="search-box">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                            <label class="visually-hidden" for="informasiSearch">Cari informasi</label>
+                            <input id="informasiSearch" type="search" placeholder="Cari pengumuman, agenda, atau unduhan..." autocomplete="off">
+                        </div>
+                        <div class="filter-bar" id="informasiFilter" role="group" aria-label="Filter kategori informasi">
+                            <button type="button" class="filter-chip is-active" data-tab="all">Semua</button>
+                            <button type="button" class="filter-chip" data-tab="pengumuman">Pengumuman</button>
+                            <button type="button" class="filter-chip" data-tab="agenda">Agenda</button>
+                            <button type="button" class="filter-chip" data-tab="unduhan">Unduhan</button>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -452,6 +452,7 @@ button {
 }
 
 .eyebrow::before {
+    display: none;
     content: "";
     width: 22px;
     height: 2px;
@@ -2549,4 +2550,8 @@ iframe {
         width: 100%;
         justify-content: center;
     }
+}
+
+.facility-card {
+    cursor: pointer;
 }

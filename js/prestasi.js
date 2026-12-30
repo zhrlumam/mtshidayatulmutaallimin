@@ -3,9 +3,11 @@
     var list = window.DATA_PRESTASI;
     var gridEl = document.getElementById("prestasiGrid");
     var filterEl = document.getElementById("prestasiFilter");
+    var searchEl = document.getElementById("prestasiSearch");
     if (!Array.isArray(list) || !gridEl) return;
 
     var activeCat = "Semua";
+    var searchQuery = "";
     var cats = ["Semua", "Akademik", "Olahraga", "Keagamaan", "Seni dan Budaya", "Lainnya"];
 
     function renderFilters() {
@@ -27,8 +29,13 @@
 
     function renderCards() {
         gridEl.textContent = "";
+        var q = searchQuery.trim().toLowerCase();
         var filtered = list.filter(function (item) {
-            return activeCat === "Semua" || item.kategori === activeCat;
+            var matchCat = activeCat === "Semua" || item.kategori === activeCat;
+            if (!matchCat) return false;
+            if (!q) return true;
+            var text = [item.judul, item.siswa, item.tingkat, item.peringkat, item.deskripsi].join(" ").toLowerCase();
+            return text.indexOf(q) !== -1;
         });
 
         if (filtered.length === 0) {
@@ -38,9 +45,12 @@
             return;
         }
 
-        filtered.forEach(function (item) {
+        filtered.forEach(function (item, idx) {
             var article = document.createElement("article");
-            article.className = "post-card";
+            article.className = "post-card reveal";
+            setTimeout(function () {
+                article.classList.add("is-visible");
+            }, idx * 60);
 
             var link = document.createElement("a");
             link.className = "post-link";
@@ -78,6 +88,13 @@
             link.appendChild(body);
             article.appendChild(link);
             gridEl.appendChild(article);
+        });
+    }
+
+    if (searchEl) {
+        searchEl.addEventListener("input", function () {
+            searchQuery = searchEl.value;
+            renderCards();
         });
     }
 
