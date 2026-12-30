@@ -9,7 +9,7 @@ window.DATA_ARTIKEL = [
     {
         id: 7,
         judul: "Pemanfaatan Teknologi Digital dalam Pembelajaran di Kelas MTs",
-        slug: "artikel7.html",
+        slug: "/\artikel7",
         tanggal: "2024-08-12",
         tanggalTampil: "12 Agustus 2024",
         kategori: "Teknologi",
@@ -22,7 +22,7 @@ window.DATA_ARTIKEL = [
     {
         id: 6,
         judul: "Wisuda Purna Siswa Kelas IX MTs Hidayatul Muta'allimin Bugoharjo",
-        slug: "artikel6.html",
+        slug: "/\artikel6",
         tanggal: "2024-06-15",
         tanggalTampil: "15 Juni 2024",
         kategori: "Kegiatan",
@@ -35,7 +35,7 @@ window.DATA_ARTIKEL = [
     {
         id: 3,
         judul: "Prestasi Siswa MTs Hidayatul Muta'allimin di Kejuaraan Panda Cup II Se-Jawa Timur",
-        slug: "artikel3.html",
+        slug: "/\artikel3",
         tanggal: "2024-03-10",
         tanggalTampil: "10 Maret 2024",
         kategori: "Prestasi",
@@ -48,7 +48,7 @@ window.DATA_ARTIKEL = [
     {
         id: 2,
         judul: "Nawasena Scout dari MTs Hidayatul Muta'allimin Meraih Juara di Event Pramuka Galaksi",
-        slug: "artikel2.html",
+        slug: "/\artikel2",
         tanggal: "2024-02-18",
         tanggalTampil: "18 Februari 2024",
         kategori: "Prestasi",
@@ -61,7 +61,7 @@ window.DATA_ARTIKEL = [
     {
         id: 5,
         judul: "Masa Ta'aruf Siswa Madrasah (MATSAMA)",
-        slug: "artikel5.html",
+        slug: "/\artikel5",
         tanggal: "2023-07-17",
         tanggalTampil: "17 Juli 2023",
         kategori: "Kegiatan",
@@ -74,7 +74,7 @@ window.DATA_ARTIKEL = [
     {
         id: 1,
         judul: "Sekolah MTs Hidayatul Muta'allimin Bugoharjo Meraih Juara di Semar Competition 2023",
-        slug: "artikel1.html",
+        slug: "/\artikel1",
         tanggal: "2023-05-20",
         tanggalTampil: "20 Mei 2023",
         kategori: "Prestasi",
@@ -87,7 +87,7 @@ window.DATA_ARTIKEL = [
     {
         id: 4,
         judul: "Cara Membuat Blog di HP untuk Pemula Sampai Posting",
-        slug: "artikel4.html",
+        slug: "/\artikel4",
         tanggal: "2023-03-05",
         tanggalTampil: "5 Maret 2023",
         kategori: "Teknologi",

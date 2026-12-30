@@ -12,7 +12,7 @@ window.DATA_PRESTASI = [
         kategori: "Lainnya",
         foto: "images/home/artikel-2.jpg",
         deskripsi: "Kontingen Pramuka Nawasena Scout MTs Hidayatul Muta'allimin meraih Juara Umum II pada ajang Galaksi 2K24 SMP/MTs se-Kabupaten Lamongan.",
-        tautan: "artikel2.html"
+        tautan: "/\artikel2"
     },
     {
         id: "pres-2",
@@ -24,7 +24,7 @@ window.DATA_PRESTASI = [
         kategori: "Olahraga",
         foto: "images/home/artikel-3.jpg",
         deskripsi: "Prestasi gemilang siswa kelas 7 pada kejuaraan pencak silat Panda Cup II tingkat Provinsi Jawa Timur.",
-        tautan: "artikel3.html"
+        tautan: "/\artikel3"
     },
     {
         id: "pres-3",
@@ -36,6 +36,6 @@ window.DATA_PRESTASI = [
         kategori: "Lainnya",
         foto: "images/home/artikel-1.jpg",
         deskripsi: "Kontingen Pramuka MTs Hidayatul Muta'allimin Bugoharjo menorehkan prestasi membanggakan pada ajang Semar Competition 2023.",
-        tautan: "artikel1.html"
+        tautan: "/\artikel1"
     }
 ];

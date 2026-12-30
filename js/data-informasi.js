@@ -9,7 +9,7 @@ window.DATA_INFORMASI = {
             tanggal: "[Tanggal Pengumuman]",
             kategori: "Pengumuman",
             deskripsi: "Informasi resmi terkait pendaftaran peserta didik baru MTs Hidayatul Muta'allimin Bugoharjo dapat dilihat pada halaman PPDB.",
-            tautan: "ppdb.html"
+            tautan: "/\ppdb"
         },
         {
             id: "info-2",
@@ -17,7 +17,7 @@ window.DATA_INFORMASI = {
             tanggal: "[Sesuai Kalender Pendidikan]",
             kategori: "Pengumuman",
             deskripsi: "Jadwal lengkap ujian madrasah dan libur semester diinformasikan melalui wali kelas masing-masing dan papan pengumuman madrasah.",
-            tautan: "kontak.html"
+            tautan: "/\kontak"
         }
     ],
     agenda: [
