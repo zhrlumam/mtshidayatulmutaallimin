@@ -188,11 +188,22 @@ async function detailArtikel(req, res, next) {
             ])
         ]
     });
+    // Tautan berbagi dirender di server agar tetap berfungsi tanpa JavaScript.
+    const shareTarget = encodeURIComponent(seo.absUrl(canonicalPath));
+    const shareText = encodeURIComponent(article.judul);
+    const share = {
+        wa: 'https://api.whatsapp.com/send?text=' + shareText + '%20-%20' + shareTarget,
+        fb: 'https://www.facebook.com/sharer/sharer.php?u=' + shareTarget,
+        ig: 'https://www.instagram.com/?url=' + shareTarget,
+        yt: 'https://www.youtube.com/share?url=' + shareTarget,
+        li: 'https://www.linkedin.com/sharing/share-offsite/?url=' + shareTarget
+    };
     res.renderPage('pages/artikel-detail', {
         article: article,
         coverUrl: coverUrl,
         related: related,
-        shareTitle: article.judul
+        shareTitle: article.judul,
+        share: share
     });
 }
 

@@ -11,7 +11,15 @@
     { "source": "/informasi.html", "destination": "/informasi", "permanent": true },
     { "source": "/artikel.html", "destination": "/artikel", "permanent": true },
     { "source": "/galeri.html", "destination": "/galeri", "permanent": true },
-    { "source": "/kontak.html", "destination": "/kontak", "permanent": true }
+    { "source": "/kontak.html", "destination": "/kontak", "permanent": true },
+    { "source": "/lib/:path*", "destination": "/api/blocked", "permanent": true },
+    { "source": "/src/:path*", "destination": "/api/blocked", "permanent": true },
+    { "source": "/views/:path*", "destination": "/api/blocked", "permanent": true },
+    { "source": "/scripts/:path*", "destination": "/api/blocked", "permanent": true },
+    { "source": "/server.js", "destination": "/api/blocked", "permanent": true },
+    { "source": "/legacy-html/:path*", "destination": "/api/blocked", "permanent": true },
+    { "source": "/clay-DESIGN.md", "destination": "/api/blocked", "permanent": true },
+    { "source": "/PANDUAN-BERITA.md", "destination": "/api/blocked", "permanent": true }
   ],
   "rewrites": [
     {
