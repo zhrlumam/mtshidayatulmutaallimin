@@ -25,7 +25,8 @@ lakukan **Redeploy** agar berlaku.
 | `GITHUB_REPO` | Ya | `zhrlumam/mtshidayatulmutaallimin` | Nama repository dalam format `owner/repo`. |
 | `GITHUB_BRANCH` | Disarankan | `umam` | Branch yang dipakai website & tempat CMS menyimpan data. Default `main` bila kosong. |
 | `ADMIN_USERNAME` | Ya | `admin` | Username login admin CMS. |
-| `ADMIN_PASSWORD` | Ya | (password kuat, min. 12 karakter) | Password login admin CMS. |
+| `ADMIN_PASSWORD` | Ya* | (password kuat, min. 12 karakter) | Password login admin CMS (plain, dibandingkan aman di server). |
+| `ADMIN_PASSWORD_HASH` | Alternatif* | `scrypt:...` | Alternatif yang disarankan: hash password admin. Buat dengan `npm run hash-password -- "passwordAnda"`. Jika diisi, `ADMIN_PASSWORD_HASH` dipakai dan menggantikan `ADMIN_PASSWORD`. |
 | `SESSION_SECRET` | Ya | (string acak panjang, min. 16 karakter) | Kunci tanda tangan cookie sesi admin. Buat acak, misalnya: `openssl rand -hex 32`. |
 | `GITHUB_API_URL` | Tidak | `https://api.github.com` | Hanya untuk GitHub Enterprise / pengujian. Kosongkan untuk GitHub biasa. |
 | `FORCE_SECURE_COOKIE` | Tidak | `1` | Paksa atribut `Secure` pada cookie (otomatis aktif di Vercel). |
@@ -51,6 +52,14 @@ vercel env add ADMIN_USERNAME production
 vercel env add ADMIN_PASSWORD production
 vercel env add SESSION_SECRET production
 ```
+
+\* Isi salah satu: `ADMIN_PASSWORD` **atau** `ADMIN_PASSWORD_HASH` (disarankan hash). Untuk membuat hash:
+
+```bash
+npm run hash-password -- "PasswordKuatAnda123"
+```
+
+Salin hasil `ADMIN_PASSWORD_HASH=scrypt:...` ke kolom Value di Vercel, lalu Redeploy.
 
 ### Pengembangan lokal
 

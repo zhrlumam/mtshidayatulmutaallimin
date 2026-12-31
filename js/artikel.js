@@ -176,6 +176,17 @@
         el.setAttribute("content", content || "");
     }
 
+    function setJsonLd(id, data) {
+        var el = document.getElementById(id);
+        if (!el) {
+            el = document.createElement("script");
+            el.type = "application/ld+json";
+            el.id = id;
+            document.head.appendChild(el);
+        }
+        el.textContent = JSON.stringify(data);
+    }
+
     function wireShare() {
         var shareBar = document.querySelector("[data-share-bar]");
         if (!shareBar) return;
@@ -225,21 +236,62 @@
                 return item.slug !== article.slug;
             }).slice(0, 3);
 
-            document.title = article.judul + " — Artikel MTs Hidayatul Muta'allimin";
+            var seoJudul = article.judul + " — Artikel MTs Hidayatul Muta'allimin";
+            var articleUrl = window.location.origin + "/artikel?slug=" + encodeURIComponent(article.slug);
+            var imgUrl = "";
+            if (article.gambar) {
+                imgUrl = /^https?:\/\//i.test(article.gambar) ? article.gambar : window.location.origin + "/" + article.gambar.replace(/^\/+/, "");
+            }
+
+            document.title = seoJudul;
             setMeta("name", "description", article.ringkasan);
-            setMeta("property", "og:title", article.judul + " — Artikel MTs Hidayatul Muta'allimin");
+            setMeta("name", "twitter:title", seoJudul);
+            setMeta("name", "twitter:description", article.ringkasan);
+            setMeta("property", "og:title", seoJudul);
             setMeta("property", "og:description", article.ringkasan);
             setMeta("property", "og:type", "article");
+            setMeta("property", "og:url", articleUrl);
             var canonical = document.head.querySelector('link[rel="canonical"]');
             if (canonical) {
-                canonical.setAttribute("href", window.location.origin + "/artikel?slug=" + encodeURIComponent(article.slug));
+                canonical.setAttribute("href", articleUrl);
             }
-            if (article.gambar) {
-                var imgUrl = /^https?:\/\//i.test(article.gambar) ? article.gambar : window.location.origin + "/" + article.gambar.replace(/^\/+/, "");
+            if (imgUrl) {
                 setMeta("property", "og:image", imgUrl);
                 setMeta("name", "twitter:image", imgUrl);
             }
             setMeta("property", "article:published_time", article.tanggal);
+            setMeta("property", "article:modified_time", article.updatedAt || article.tanggal);
+            setMeta("property", "article:author", article.penulis || "Admin Madrasah");
+            setMeta("property", "article:section", article.kategori || "Artikel");
+
+            // Structured Data: Article + BreadcrumbList (diambil dari data artikel).
+            setJsonLd("ld-article", {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "headline": article.judul,
+                "description": article.ringkasan,
+                "datePublished": article.tanggal,
+                "dateModified": article.updatedAt || article.tanggal,
+                "author": { "@type": "Person", "name": article.penulis || "Admin Madrasah" },
+                "publisher": {
+                    "@type": "EducationalOrganization",
+                    "name": "MTs Hidayatul Muta'allimin",
+                    "logo": { "@type": "ImageObject", "url": window.location.origin + "/images/logo.png" }
+                },
+                "mainEntityOfPage": articleUrl,
+                "image": imgUrl ? [imgUrl] : [window.location.origin + "/images/logo.png"],
+                "articleSection": article.kategori || "Artikel",
+                "inLanguage": "id"
+            });
+            setJsonLd("ld-breadcrumb", {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Beranda", "item": window.location.origin + "/" },
+                    { "@type": "ListItem", "position": 2, "name": "Artikel", "item": window.location.origin + "/artikel" },
+                    { "@type": "ListItem", "position": 3, "name": article.judul, "item": articleUrl }
+                ]
+            });
 
             var relatedHtml = "";
             if (related.length) {

@@ -1,0 +1,12 @@
+{
+  "name": "mts-hidayatul-mutaallimin",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Website resmi MTs Hidayatul Muta'allimin — statis + Vercel Serverless Functions, konten disimpan di GitHub (tanpa database).",
+  "engines": {
+    "node": ">=18.x"
+  },
+  "scripts": {
+    "hash-password": "node scripts/hash-password.js"
+  }
+}
