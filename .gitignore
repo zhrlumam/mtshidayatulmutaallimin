@@ -1,0 +1,5 @@
+# Environment & konfigurasi lokal (JANGAN pernah commit token/secret)
+.env
+.env.*
+.vercel
+node_modules/

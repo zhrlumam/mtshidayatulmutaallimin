@@ -5,209 +5,331 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Generator Berita — MTs Hidayatul Muta'allimin</title>
+    <meta name="theme-color" content="#46022f">
+    <title>CMS Berita — MTs Hidayatul Muta'allimin</title>
     <link rel="shortcut icon" href="images/logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+        integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/pages.css">
-    <style>
-        .gen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-        .gen-card { background: #fff; border-radius: 24px; padding: 28px; box-shadow: 0 14px 30px -18px rgba(18, 6, 13, 0.25); }
-        .gen-field { margin-bottom: 16px; }
-        .gen-field label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; color: #360124; }
-        .gen-field input, .gen-field select, .gen-field textarea {
-            width: 100%; padding: 10px 14px; border: 1px solid rgba(70, 2, 47, 0.18);
-            border-radius: 12px; font-family: inherit; font-size: 0.92rem; background: #fcf9fb;
-        }
-        .gen-field textarea { min-height: 90px; resize: vertical; }
-        .gen-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .gen-out { width: 100%; min-height: 220px; font-family: monospace; font-size: 0.82rem; padding: 12px; border-radius: 12px; border: 1px solid rgba(70, 2, 47, 0.18); background: #1c1018; color: #f8eef4; }
-        .gen-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-        @media (max-width: 900px) { .gen-grid, .gen-row { grid-template-columns: 1fr; } }
-    </style>
+    <link rel="stylesheet" href="css/cms.css">
 </head>
 
-<body>
-    <main class="section">
-        <div class="container">
-            <div class="section-head">
-                <span class="eyebrow">Alat Admin (Tanpa Database)</span>
-                <h1 class="section-title">Generator Berita &amp; Artikel</h1>
-                <p class="section-desc">Isi formulir di bawah untuk menghasilkan file HTML artikel baru dan data untuk <code>js/data-artikel.js</code>.</p>
-            </div>
+<body class="cms-body">
+    <a class="skip-link" href="#cmsApp">Lewati ke konten utama</a>
 
-            <div class="gen-grid">
-                <form class="gen-card" id="genForm">
-                    <div class="gen-row">
-                        <div class="gen-field">
-                            <label for="fId">ID Artikel</label>
-                            <input id="fId" type="number" value="7" required>
-                        </div>
-                        <div class="gen-field">
-                            <label for="fSlug">Nama File HTML</label>
-                            <input id="fSlug" type="text" value="artikel7.html" required>
-                        </div>
-                    </div>
-                    <div class="gen-field">
-                        <label for="fJudul">Judul Lengkap Berita</label>
-                        <input id="fJudul" type="text" placeholder="Contoh: Peringatan Maulid Nabi Muhammad SAW 1446 H" required>
-                    </div>
-                    <div class="gen-row">
-                        <div class="gen-field">
-                            <label for="fTanggal">Tanggal (YYYY-MM-DD)</label>
-                            <input id="fTanggal" type="date" required>
-                        </div>
-                        <div class="gen-field">
-                            <label for="fKategori">Kategori</label>
-                            <select id="fKategori">
-                                <option value="Kegiatan">Kegiatan</option>
-                                <option value="Prestasi">Prestasi</option>
-                                <option value="Teknologi">Teknologi</option>
-                                <option value="Pengumuman">Pengumuman</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="gen-row">
-                        <div class="gen-field">
-                            <label for="fPenulis">Nama Penulis</label>
-                            <input id="fPenulis" type="text" value="Admin Madrasah" required>
-                        </div>
-                        <div class="gen-field">
-                            <label for="fFoto">Path Foto Utama</label>
-                            <input id="fFoto" type="text" value="images/home/artikel-1.jpg" required>
-                        </div>
-                    </div>
-                    <div class="gen-field">
-                        <label for="fRingkasan">Ringkasan Singkat (untuk kartu daftar berita)</label>
-                        <textarea id="fRingkasan" placeholder="1-2 kalimat ringkasan berita..."></textarea>
-                    </div>
-                    <div class="gen-field">
-                        <label for="fLead">Paragraf Pembuka (5W+1H)</label>
-                        <textarea id="fLead" placeholder="Apa, siapa, kapan, di mana, mengapa, dan bagaimana..."></textarea>
-                    </div>
-                    <div class="gen-field">
-                        <label for="fIsi">Isi Berita Utama</label>
-                        <textarea id="fIsi" placeholder="Detail lengkap jalannya kegiatan atau prestasi..."></textarea>
-                    </div>
-                    <div class="gen-field">
-                        <label for="fPenutup">Paragraf Penutup</label>
-                        <textarea id="fPenutup" placeholder="Harapan atau penutup berita..."></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Generate Kode Berita</button>
-                </form>
+    <!-- ================= TOPBAR ================= -->
+    <header class="cms-topbar" id="cmsTopbar">
+        <div class="cms-topbar-inner">
+            <a class="cms-brand" href="/generator-artikel" aria-label="CMS Berita MTs Hidayatul Muta'allimin">
+                <span class="cms-brand-mark">
+                    <img src="images/logo.png" alt="" width="34" height="34">
+                </span>
+                <span>
+                    <strong>CMS Berita</strong>
+                    <small>MTs Hidayatul Muta'allimin</small>
+                </span>
+            </a>
 
-                <div class="gen-card">
-                    <h3>1. Data untuk <code>js/data-artikel.js</code></h3>
-                    <p>Salin dan tempel di bagian paling atas array <code>window.DATA_ARTIKEL</code>:</p>
-                    <textarea id="outJs" class="gen-out" readonly></textarea>
-                    <div class="gen-actions">
-                        <button type="button" class="btn btn-outline-dark btn-sm" onclick="copyText('outJs')">Salin Data JS</button>
-                    </div>
-
-                    <hr style="margin: 22px 0; border: 0; border-top: 1px solid rgba(70,2,47,0.1);">
-
-                    <h3>2. Kode File HTML Baru</h3>
-                    <p>Simpan sebagai file <strong id="outFileLabel">artikel7.html</strong> di folder utama:</p>
-                    <textarea id="outHtml" class="gen-out" readonly></textarea>
-                    <div class="gen-actions">
-                        <button type="button" class="btn btn-outline-dark btn-sm" onclick="copyText('outHtml')">Salin Kode HTML</button>
-                    </div>
-                </div>
+            <div class="cms-topbar-actions">
+                <a class="btn btn-outline-dark btn-sm" href="/" target="_blank" rel="noopener">
+                    <i class="fas fa-globe" aria-hidden="true"></i> Lihat Situs
+                </a>
+                <span class="cms-user" id="cmsUserChip" hidden>
+                    <i class="fas fa-user-shield" aria-hidden="true"></i>
+                    <span id="cmsUserChipName"></span>
+                </span>
+                <button type="button" class="btn btn-primary btn-sm" id="cmsLogoutBtn" hidden>
+                    <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Keluar
+                </button>
             </div>
         </div>
+    </header>
+
+    <main class="cms-main" id="cmsApp">
+
+        <!-- ================= LOGIN ================= -->
+        <section class="cms-login" id="viewLogin" hidden>
+            <div class="cms-login-card">
+                <span class="hero-eyebrow">Area Admin</span>
+                <h1 class="section-title">Masuk ke CMS Berita</h1>
+                <p class="cms-muted">Kelola berita dan artikel madrasah tanpa database. Perubahan disimpan langsung ke
+                    repository GitHub dan tayang otomatis di website.</p>
+
+                <div class="cms-alert cms-alert--info" id="loginConfigNote" hidden></div>
+                <div class="cms-alert cms-alert--error" id="loginError" role="alert" hidden></div>
+
+                <form id="loginForm" autocomplete="on" novalidate>
+                    <div class="cms-field">
+                        <label for="loginUsername">Username Admin</label>
+                        <input id="loginUsername" name="username" type="text" autocomplete="username" required>
+                    </div>
+                    <div class="cms-field">
+                        <label for="loginPassword">Password Admin</label>
+                        <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" id="loginSubmit">
+                        <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Masuk
+                    </button>
+                </form>
+                <p class="cms-hint" style="margin-top: 14px;">Sesi login disimpan pada cookie aman (HttpOnly) selama 8
+                    jam. Jangan bagikan akun admin kepada pihak yang tidak berwenang.</p>
+            </div>
+        </section>
+
+        <!-- ================= DASHBOARD ================= -->
+        <section id="viewDashboard" hidden>
+            <div class="cms-head">
+                <div>
+                    <span class="eyebrow">Dashboard</span>
+                    <h1 class="section-title">Daftar Artikel</h1>
+                    <p class="cms-muted" style="margin: 0;">Kelola draft dan artikel yang sudah terbit. Artikel terbit
+                        otomatis muncul di halaman Artikel &amp; Informasi.</p>
+                </div>
+                <div class="cms-btn-row">
+                    <button type="button" class="btn btn-outline-dark btn-sm" id="dashRefreshBtn">
+                        <i class="fas fa-sync-alt" aria-hidden="true"></i> Muat Ulang
+                    </button>
+                    <button type="button" class="btn btn-primary" id="dashNewBtn">
+                        <i class="fas fa-plus" aria-hidden="true"></i> Tambah Artikel Baru
+                    </button>
+                </div>
+            </div>
+
+            <div class="cms-alert cms-alert--error" id="dashAlert" role="alert" hidden></div>
+
+            <div class="cms-card">
+                <div class="cms-toolbar">
+                    <div class="cms-search">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <label class="visually-hidden" for="dashSearch">Cari artikel</label>
+                        <input id="dashSearch" type="search" placeholder="Cari judul, slug, penulis..." autocomplete="off">
+                    </div>
+                    <label class="visually-hidden" for="dashCategory">Filter kategori</label>
+                    <select id="dashCategory" aria-label="Filter kategori">
+                        <option value="">Semua Kategori</option>
+                    </select>
+                    <label class="visually-hidden" for="dashStatus">Filter status</label>
+                    <select id="dashStatus" aria-label="Filter status">
+                        <option value="">Semua Status</option>
+                        <option value="published">Terbit</option>
+                        <option value="draft">Draft</option>
+                    </select>
+                    <span class="cms-muted cms-small" id="dashCount" style="margin-left: auto;"></span>
+                </div>
+
+                <div class="cms-table-wrap">
+                    <table class="cms-table" id="dashTable">
+                        <thead>
+                            <tr>
+                                <th scope="col">Artikel</th>
+                                <th scope="col">Kategori</th>
+                                <th scope="col">Tanggal</th>
+                                <th scope="col">Status</th>
+                                <th scope="col" style="text-align: right;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="article-empty" id="dashEmpty" hidden>
+                    <strong>Belum ada artikel</strong>
+                    Klik <em>Tambah Artikel Baru</em> untuk membuat berita pertama, atau ubah filter pencarian.
+                </div>
+                <p class="search-status" id="dashLoading" hidden>Memuat artikel...</p>
+            </div>
+        </section>
+
+        <!-- ================= EDITOR ================= -->
+        <section id="viewEditor" hidden>
+            <button type="button" class="cms-back" id="editorBackBtn">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> Kembali ke Daftar Artikel
+            </button>
+            <div class="cms-head">
+                <div>
+                    <span class="eyebrow">Editor Artikel</span>
+                    <h1 class="section-title" id="editorHeading">Tambah Artikel Baru</h1>
+                    <p class="cms-muted" style="margin: 0;">Lengkapi data artikel, tulis isi berita, lalu simpan sebagai
+                        draft atau terbitkan.</p>
+                </div>
+                <span class="cms-badge cms-badge--draft" id="editorStatusBadge">Draft</span>
+            </div>
+
+            <div class="cms-alert cms-alert--error" id="editorAlert" role="alert" hidden></div>
+
+            <form id="editorForm" class="cms-editor-grid" novalidate>
+                <!-- Kolom utama -->
+                <div class="cms-editor-main">
+                    <div class="cms-card">
+                        <div class="cms-field">
+                            <label for="fJudul">Judul Artikel <span class="cms-req">*</span></label>
+                            <input id="fJudul" type="text" maxlength="220" placeholder="Contoh: Peringatan Maulid Nabi Muhammad SAW 1447 H" autocomplete="off">
+                        </div>
+
+                        <div class="cms-field">
+                            <label for="fSlug">Slug URL</label>
+                            <div class="cms-slug-input">
+                                <span>/artikel?slug=</span>
+                                <input id="fSlug" type="text" maxlength="100" placeholder="otomatis-dari-judul" autocomplete="off" spellcheck="false">
+                            </div>
+                            <span class="cms-hint" id="slugHint">Kosongkan agar slug dibuat otomatis dari judul. Gunakan huruf kecil, angka, dan tanda hubung.</span>
+                        </div>
+
+                        <div class="cms-field" style="margin-bottom: 8px;">
+                            <label>Isi Artikel <span class="cms-req">*</span></label>
+                            <div class="cms-editor" id="editorWrap">
+                                <div class="cms-toolbar" role="toolbar" aria-label="Alat format teks">
+                                    <button type="button" class="cms-tb-btn" data-cmd="undo" title="Undo" aria-label="Undo"><i class="fas fa-undo" aria-hidden="true"></i></button>
+                                    <button type="button" class="cms-tb-btn" data-cmd="redo" title="Redo" aria-label="Redo"><i class="fas fa-redo" aria-hidden="true"></i></button>
+                                    <span class="cms-tb-sep" aria-hidden="true"></span>
+                                    <label class="visually-hidden" for="blockFormat">Format paragraf</label>
+                                    <select id="blockFormat" title="Format paragraf" aria-label="Format paragraf">
+                                        <option value="p">Paragraf</option>
+                                        <option value="h1">Judul 1 (H1)</option>
+                                        <option value="h2">Judul 2 (H2)</option>
+                                        <option value="h3">Judul 3 (H3)</option>
+                                    </select>
+                                    <label class="visually-hidden" for="alignFormat">Perataan teks</label>
+                                    <select id="alignFormat" title="Perataan teks" aria-label="Perataan teks">
+                                        <option value="justifyLeft">Rata Kiri</option>
+                                        <option value="justifyCenter">Rata Tengah</option>
+                                        <option value="justifyRight">Rata Kanan</option>
+                                        <option value="justifyFull">Rata Kanan-Kiri</option>
+                                    </select>
+                                    <span class="cms-tb-sep" aria-hidden="true"></span>
+                                    <button type="button" class="cms-tb-btn" data-cmd="bold" title="Tebal (Bold)" aria-label="Tebal"><i class="fas fa-bold" aria-hidden="true"></i></button>
+                                    <button type="button" class="cms-tb-btn" data-cmd="italic" title="Miring (Italic)" aria-label="Miring"><i class="fas fa-italic" aria-hidden="true"></i></button>
+                                    <button type="button" class="cms-tb-btn" data-cmd="underline" title="Garis Bawah (Underline)" aria-label="Garis bawah"><i class="fas fa-underline" aria-hidden="true"></i></button>
+                                    <span class="cms-tb-sep" aria-hidden="true"></span>
+                                    <button type="button" class="cms-tb-btn" data-cmd="insertUnorderedList" title="Daftar Bullet" aria-label="Daftar bullet"><i class="fas fa-list-ul" aria-hidden="true"></i></button>
+                                    <button type="button" class="cms-tb-btn" data-cmd="insertOrderedList" title="Daftar Bernomor" aria-label="Daftar bernomor"><i class="fas fa-list-ol" aria-hidden="true"></i></button>
+                                    <span class="cms-tb-sep" aria-hidden="true"></span>
+                                    <button type="button" class="cms-tb-btn" id="insertLinkBtn" title="Sisipkan Tautan" aria-label="Sisipkan tautan"><i class="fas fa-link" aria-hidden="true"></i></button>
+                                    <button type="button" class="cms-tb-btn" id="insertImageBtn" title="Sisipkan Gambar" aria-label="Sisipkan gambar"><i class="fas fa-image" aria-hidden="true"></i></button>
+                                    <label class="visually-hidden" for="imageSizeSelect">Ukuran gambar</label>
+                                    <select id="imageSizeSelect" title="Ukuran gambar (pilih gambar di editor untuk mengubah ukuran)" aria-label="Ukuran gambar">
+                                        <option value="">Ukuran asli</option>
+                                        <option value="30%">Kecil (30%)</option>
+                                        <option value="50%">Sedang (50%)</option>
+                                        <option value="75%">Besar (75%)</option>
+                                        <option value="100%">Penuh (100%)</option>
+                                    </select>
+                                    <span class="cms-tb-sep" aria-hidden="true"></span>
+                                    <button type="button" class="cms-tb-btn" data-cmd="removeFormat" title="Hapus Format" aria-label="Hapus format"><i class="fas fa-eraser" aria-hidden="true"></i></button>
+                                </div>
+                                <div class="cms-editor-area" id="kontenEditor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Isi artikel"></div>
+                            </div>
+                            <span class="cms-hint">Gunakan tombol toolbar untuk memformat teks. Klik gambar di dalam editor lalu
+                                ubah <em>Ukuran gambar</em> untuk mengatur lebarnya.</span>
+                            <input type="file" id="contentImageInput" accept="image/jpeg,image/png,image/webp" hidden>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom samping -->
+                <aside class="cms-editor-side">
+                    <div class="cms-card">
+                        <h2 class="cms-card-title">Publikasi</h2>
+                        <div class="cms-btn-row">
+                            <button type="button" class="btn btn-outline-dark btn-sm" id="previewBtn">
+                                <i class="fas fa-eye" aria-hidden="true"></i> Preview
+                            </button>
+                            <a class="btn btn-outline-dark btn-sm" id="viewLiveBtn" href="#" target="_blank" rel="noopener" hidden>
+                                <i class="fas fa-external-link-alt" aria-hidden="true"></i> Lihat Artikel
+                            </a>
+                        </div>
+                        <div class="cms-publish-actions">
+                            <button type="button" class="btn btn-outline-dark" id="saveDraftBtn">
+                                <i class="fas fa-save" aria-hidden="true"></i> Simpan Draft
+                            </button>
+                            <button type="button" class="btn btn-primary" id="publishBtn">
+                                <i class="fas fa-paper-plane" aria-hidden="true"></i> Terbitkan Artikel
+                            </button>
+                            <button type="button" class="btn btn-outline-dark" id="unpublishBtn" hidden>
+                                <i class="fas fa-eye-slash" aria-hidden="true"></i> Batalkan Publikasi
+                            </button>
+                        </div>
+                        <p class="cms-hint" id="publishHint">Draft belum tampil di website. Klik <em>Terbitkan Artikel</em>
+                            setelah semua data lengkap.</p>
+                    </div>
+
+                    <div class="cms-card">
+                        <h2 class="cms-card-title">Detail Artikel</h2>
+                        <div class="cms-field">
+                            <label for="fTanggal">Tanggal Terbit <span class="cms-req">*</span></label>
+                            <input id="fTanggal" type="date" required>
+                        </div>
+                        <div class="cms-field">
+                            <label for="fKategori">Kategori <span class="cms-req">*</span></label>
+                            <input id="fKategori" type="text" list="kategoriOptions" maxlength="60" placeholder="Kegiatan, Prestasi, Teknologi..." autocomplete="off">
+                            <datalist id="kategoriOptions">
+                                <option value="Kegiatan"></option>
+                                <option value="Prestasi"></option>
+                                <option value="Teknologi"></option>
+                                <option value="Pengumuman"></option>
+                            </datalist>
+                        </div>
+                        <div class="cms-field" style="margin-bottom: 0;">
+                            <label for="fPenulis">Penulis <span class="cms-req">*</span></label>
+                            <input id="fPenulis" type="text" maxlength="100" placeholder="Nama penulis" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="cms-card">
+                        <h2 class="cms-card-title">Gambar Utama</h2>
+                        <div class="cms-cover" id="coverPreview">
+                            <div class="cms-cover-empty" id="coverEmpty">
+                                <i class="fas fa-image" aria-hidden="true"></i>
+                                <span>Belum ada gambar utama</span>
+                            </div>
+                            <img id="coverImg" alt="Preview gambar utama" hidden>
+                        </div>
+                        <input id="fGambar" type="hidden">
+                        <input type="file" id="coverInput" accept="image/jpeg,image/png,image/webp" hidden>
+                        <button type="button" class="btn btn-outline-dark btn-sm btn-block" id="coverUploadBtn">
+                            <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i> Pilih &amp; Unggah Gambar
+                        </button>
+                        <span class="cms-hint" id="coverStatus">Format JPG/JPEG, PNG, atau WebP. Maksimal 3 MB. Gambar
+                            diunggah ke repository GitHub pada folder <code>assets/images/artikel/</code>.</span>
+                    </div>
+
+                    <div class="cms-card">
+                        <h2 class="cms-card-title">Ringkasan</h2>
+                        <div class="cms-field" style="margin-bottom: 0;">
+                            <label for="fRingkasan">Ringkasan Singkat <span class="cms-req">*</span></label>
+                            <textarea id="fRingkasan" maxlength="600" rows="4" placeholder="1-2 kalimat ringkasan untuk kartu berita..."></textarea>
+                            <span class="cms-hint">Tampil pada kartu daftar berita dan deskripsi SEO. Maksimal 600 karakter.</span>
+                        </div>
+                    </div>
+                </aside>
+            </form>
+        </section>
     </main>
 
-    <script>
-        function copyText(id) {
-            var el = document.getElementById(id);
-            el.select();
-            document.execCommand("copy");
-            alert("Kode berhasil disalin!");
-        }
+    <!-- ================= MODAL PREVIEW ================= -->
+    <div class="cms-modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle" hidden>
+        <div class="cms-modal-backdrop" data-close-preview></div>
+        <div class="cms-modal-panel">
+            <div class="cms-modal-head">
+                <h2 id="previewTitle">Preview Artikel</h2>
+                <button type="button" class="cms-icon-btn" id="previewCloseBtn" aria-label="Tutup preview">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="cms-modal-body" id="previewBody"></div>
+        </div>
+    </div>
 
-        function formatTanggalIndo(iso) {
-            if (!iso) return "";
-            var bulan = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-            var parts = iso.split("-");
-            if (parts.length !== 3) return iso;
-            return parseInt(parts[2], 10) + " " + bulan[parseInt(parts[1], 10) - 1] + " " + parts[0];
-        }
+    <!-- ================= TOAST ================= -->
+    <div class="cms-toast" id="cmsToast" role="status" aria-live="polite" hidden></div>
 
-        document.getElementById("fTanggal").valueAsDate = new Date();
-
-        document.getElementById("genForm").addEventListener("submit", function (e) {
-            e.preventDefault();
-            var id = parseInt(document.getElementById("fId").value, 10) || 7;
-            var slug = document.getElementById("fSlug").value.trim() || ("artikel" + id + ".html");
-            var judul = document.getElementById("fJudul").value.trim();
-            var tanggal = document.getElementById("fTanggal").value;
-            var tanggalTampil = formatTanggalIndo(tanggal);
-            var kategori = document.getElementById("fKategori").value;
-            var penulis = document.getElementById("fPenulis").value.trim();
-            var foto = document.getElementById("fFoto").value.trim();
-            var ringkasan = document.getElementById("fRingkasan").value.trim();
-            var lead = document.getElementById("fLead").value.trim();
-            var isi = document.getElementById("fIsi").value.trim();
-            var penutup = document.getElementById("fPenutup").value.trim();
-
-            document.getElementById("outFileLabel").textContent = slug;
-
-            var jsObj = {
-                id: id,
-                judul: judul,
-                slug: slug,
-                tanggal: tanggal,
-                tanggalTampil: tanggalTampil,
-                kategori: kategori,
-                penulis: penulis,
-                ringkasan: ringkasan,
-                foto: foto,
-                alt: judul,
-                status: "published"
-            };
-            document.getElementById("outJs").value = JSON.stringify(jsObj, null, 4) + ",";
-
-            var html = '<!DOCTYPE html>\n<html lang="id">\n<head>\n' +
-                '    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
-                '    <meta name="description" content="' + ringkasan + '">\n    <meta name="theme-color" content="#46022f">\n' +
-                '    <title>' + judul + ' — Artikel MTs Hidayatul Muta\'allimin</title>\n' +
-                '    <link rel="shortcut icon" href="images/logo.png" type="image/png">\n' +
-                '    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">\n' +
-                '    <link rel="stylesheet" href="css/home.css">\n    <link rel="stylesheet" href="css/pages.css">\n' +
-                '</head>\n<body>\n<main id="main">\n' +
-                '    <section class="page-hero"><div class="container">\n' +
-                '        <nav class="breadcrumb"><a href="index.html">Home</a> / <a href="artikel.html">Artikel</a> / <span>' + judul + '</span></nav>\n' +
-                '        <div class="page-hero-panel"><div class="page-hero-copy">\n' +
-                '            <span class="hero-eyebrow">' + kategori + '</span>\n' +
-                '            <h1 class="page-hero-title">' + judul + '</h1>\n' +
-                '            <p class="page-hero-lead">Ditulis oleh ' + penulis + ' · ' + tanggalTampil + '</p>\n' +
-                '        </div></div>\n    </div></section>\n' +
-                '    <section class="section"><div class="container"><div class="article-layout">\n' +
-                '        <article class="article-card">\n' +
-                '            <figure class="article-hero-media"><img src="' + foto + '" alt="' + judul + '"></figure>\n' +
-                '            <div class="article-meta-bar">\n' +
-                '                <span class="article-meta-item"><i class="fas fa-user"></i> <span>' + penulis + '</span></span>\n' +
-                '                <span class="article-meta-item"><i class="fas fa-tag"></i> <span>' + kategori + '</span></span>\n' +
-                '                <span class="article-meta-item"><i class="fas fa-calendar"></i> <time datetime="' + tanggal + '">' + tanggalTampil + '</time></span>\n' +
-                '            </div>\n' +
-                '            <div class="article-prose">\n' +
-                '                <p>' + lead + '</p>\n' +
-                '                <p>' + isi + '</p>\n' +
-                '                <p>' + penutup + '</p>\n' +
-                '            </div>\n' +
-                '            <div class="article-nav"><a class="btn btn-outline-dark" href="artikel.html">Kembali ke Daftar Berita</a></div>\n' +
-                '        </article>\n' +
-                '        <aside class="article-sidebar"><div class="sidebar-card"><h3>Bagikan Artikel</h3>\n' +
-                '            <div class="share-list" data-share-bar data-share-title="' + judul + '">\n' +
-                '                <a id="share-wa" class="share-btn" href="#" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>\n' +
-                '                <a id="share-fb" class="share-btn" href="#" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>\n' +
-                '            </div>\n        </div></aside>\n' +
-                '    </div></div></section>\n</main>\n' +
-                '<script src="js/home.js"><\/script>\n<script src="js/pages.js"><\/script>\n</body>\n</html>';
-
-            document.getElementById("outHtml").value = html;
-        });
-    </script>
+    <script src="js/artikel-cms.js"></script>
+    <script src="js/cms-admin.js"></script>
 </body>
 
 </html>

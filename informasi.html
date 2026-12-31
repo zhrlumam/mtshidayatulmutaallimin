@@ -120,6 +120,30 @@
             </div>
         </section>
 
+        <section class="section" id="berita" aria-labelledby="beritaTitle">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Kabar Madrasah</span>
+                    <h2 class="section-title" id="beritaTitle">Berita &amp; Artikel Terbaru</h2>
+                    <p class="section-desc">Kegiatan, prestasi, dan perkembangan terbaru MTs Hidayatul Muta'allimin Bugoharjo.</p>
+                </div>
+                <div class="articles-grid" id="informasiBeritaGrid">
+                    <p class="search-status">Memuat berita...</p>
+                </div>
+                <p class="search-status" id="informasiBeritaStatus" role="status" aria-live="polite"></p>
+                <div class="load-more-wrap" id="informasiBeritaMoreWrap" hidden>
+                    <button type="button" class="btn btn-outline-dark" id="informasiBeritaMore">
+                        Muat Lebih Banyak
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="article-empty" id="informasiBeritaEmpty" hidden>
+                    <strong>Belum ada berita</strong>
+                    Berita yang diterbitkan akan tampil di sini.
+                </div>
+            </div>
+        </section>
+
         <section class="section" style="padding-bottom: 0;">
             <div class="container">
                 <div class="articles-head">
@@ -262,6 +286,8 @@
     <script src="js/pages.js"></script>
     <script src="js/data-informasi.js"></script>
     <script src="js/informasi.js"></script>
+    <script src="js/artikel-cms.js"></script>
+    <script src="js/informasi-berita.js"></script>
 </body>
 
 </html>

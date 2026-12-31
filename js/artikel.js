@@ -1,10 +1,25 @@
 /**
- * Renderer & Interaksi Pusat Berita — MTs Hidayatul Muta'allimin
- * Membaca data dari window.DATA_ARTIKEL (js/data-artikel.js).
+ * Halaman Artikel — daftar berita (CMS) + detail dinamis via ?slug=
+ * Data berasal dari /api/articles (data/artikel.json di GitHub).
  */
 (function () {
     "use strict";
 
+    var CMS = window.ArtikelCMS;
+    if (!CMS) return;
+
+    var escapeHtml = CMS.escapeHtml;
+
+    /* ---------- Mode DETAIL: artikel.html?slug=... ---------- */
+    var params = new URLSearchParams(window.location.search);
+    var detailSlug = (params.get("slug") || "").trim();
+
+    if (detailSlug) {
+        renderDetail(detailSlug);
+        return;
+    }
+
+    /* ---------- Mode DAFTAR ---------- */
     var layoutEl = document.getElementById("articlesLayout");
     var searchInput = document.getElementById("articleSearch");
     var filterBar = document.getElementById("categoryFilter");
@@ -13,30 +28,13 @@
     var loadMoreWrap = document.getElementById("loadMoreWrap");
     var loadMoreBtn = document.getElementById("loadMoreBtn");
 
-    if (!layoutEl || !Array.isArray(window.DATA_ARTIKEL)) return;
+    if (!layoutEl) return;
 
     var PAGE_SIZE = 6;
     var activeCategory = "Semua";
     var searchQuery = "";
     var visibleCount = PAGE_SIZE;
-
-    // Ambil artikel berstatus published & urutkan terbaru di atas
-    var allArticles = window.DATA_ARTIKEL
-        .filter(function (item) {
-            return (item.status || "published").toLowerCase() === "published";
-        })
-        .slice()
-        .sort(function (a, b) {
-            return new Date(b.tanggal) - new Date(a.tanggal);
-        });
-
-    function escapeHtml(str) {
-        return String(str || "")
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;");
-    }
+    var allArticles = [];
 
     function renderFilterChips() {
         if (!filterBar) return;
@@ -76,32 +74,6 @@
         });
     }
 
-    function buildCardHtml(item, isFeatured) {
-        var cardClass = isFeatured ? "post-card post-card--featured" : "post-card";
-        return (
-            '<article class="' + cardClass + '">' +
-            '  <a class="post-link" href="' + escapeHtml(item.slug) + '">' +
-            '    <div class="post-media">' +
-            '      <span class="post-tag">' + escapeHtml(item.kategori) + '</span>' +
-            '      <img src="' + escapeHtml(item.foto) + '" alt="' + escapeHtml(item.alt || item.judul) + '" loading="lazy">' +
-            '    </div>' +
-            '    <div class="post-body">' +
-            '      <div class="post-meta">' +
-            '        <i class="fas fa-user" aria-hidden="true"></i>' +
-            '        <span>' + escapeHtml(item.penulis) + '</span>' +
-            '        <span aria-hidden="true">&middot;</span>' +
-            '        <i class="fas fa-calendar-alt" aria-hidden="true"></i>' +
-            '        <time datetime="' + escapeHtml(item.tanggal) + '">' + escapeHtml(item.tanggalTampil || item.tanggal) + '</time>' +
-            '      </div>' +
-            '      <h3>' + escapeHtml(item.judul) + '</h3>' +
-            '      <p class="post-summary">' + escapeHtml(item.ringkasan) + '</p>' +
-            '      <span class="read-more">Baca selengkapnya <i class="fas fa-arrow-right" aria-hidden="true"></i></span>' +
-            '    </div>' +
-            '  </a>' +
-            '</article>'
-        );
-    }
-
     function render() {
         var filtered = getFilteredArticles();
         var toShow = filtered.slice(0, visibleCount);
@@ -120,18 +92,18 @@
         var html = "";
 
         if (useFeatured) {
-            html += buildCardHtml(toShow[0], true);
+            html += CMS.buildCardHtml(toShow[0], true);
             if (toShow.length > 1) {
                 html += '<div class="articles-grid">';
                 for (var i = 1; i < toShow.length; i++) {
-                    html += buildCardHtml(toShow[i], false);
+                    html += CMS.buildCardHtml(toShow[i], false);
                 }
                 html += "</div>";
             }
         } else {
             html += '<div class="articles-grid">';
             for (var j = 0; j < toShow.length; j++) {
-                html += buildCardHtml(toShow[j], false);
+                html += CMS.buildCardHtml(toShow[j], false);
             }
             html += "</div>";
         }
@@ -177,6 +149,172 @@
         });
     }
 
-    renderFilterChips();
-    render();
+    layoutEl.innerHTML = '<p class="search-status">Memuat artikel...</p>';
+    if (emptyEl) emptyEl.hidden = true;
+    if (loadMoreWrap) loadMoreWrap.hidden = true;
+
+    CMS.fetchPublished().then(function (list) {
+        allArticles = list;
+        renderFilterChips();
+        render();
+    }).catch(function () {
+        allArticles = [];
+        renderFilterChips();
+        render();
+    });
+
+    /* ================= FUNGSI DETAIL ================= */
+
+    function setMeta(attr, key, content) {
+        var selector = 'meta[' + attr + '="' + key + '"]';
+        var el = document.head.querySelector(selector);
+        if (!el) {
+            el = document.createElement("meta");
+            el.setAttribute(attr, key);
+            document.head.appendChild(el);
+        }
+        el.setAttribute("content", content || "");
+    }
+
+    function wireShare() {
+        var shareBar = document.querySelector("[data-share-bar]");
+        if (!shareBar) return;
+        var shareUrl = encodeURIComponent(window.location.href);
+        var shareTitle = encodeURIComponent(shareBar.getAttribute("data-share-title") || document.title);
+        var wa = document.getElementById("share-wa");
+        var fb = document.getElementById("share-fb");
+        var ig = document.getElementById("share-ig");
+        var yt = document.getElementById("share-yt");
+        var li = document.getElementById("share-linkin");
+        if (wa) wa.href = "https://api.whatsapp.com/send?text=" + shareTitle + "%20-%20" + shareUrl;
+        if (fb) fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + shareUrl;
+        if (ig) ig.href = "https://www.instagram.com/?url=" + shareUrl;
+        if (yt) yt.href = "https://www.youtube.com/share?url=" + shareUrl;
+        if (li) li.href = "https://www.linkedin.com/sharing/share-offsite/?url=" + shareUrl;
+    }
+
+    function renderDetailNotFound(message) {
+        var main = document.querySelector("main");
+        if (!main) return;
+        document.title = "Artikel tidak ditemukan — MTs Hidayatul Muta'allimin";
+        main.innerHTML =
+            '<section class="section"><div class="container">' +
+            '<div class="article-card" style="max-width: 720px; margin: 0 auto; text-align: center; padding: 48px 28px;">' +
+            '<span class="hero-eyebrow">Artikel</span>' +
+            '<h1 class="section-title" style="margin-top: 14px;">Artikel tidak ditemukan</h1>' +
+            '<p style="margin: 12px 0 24px; color: var(--muted, #6b5a64);">' + escapeHtml(message || "Artikel yang Anda cari tidak tersedia atau belum diterbitkan.") + '</p>' +
+            '<a class="btn btn-primary" href="/artikel">Kembali ke Daftar Berita</a>' +
+            '</div></div></section>';
+    }
+
+    function renderDetail(slug) {
+        var main = document.querySelector("main");
+        if (!main) return;
+        main.innerHTML = '<section class="section"><div class="container"><p class="search-status">Memuat artikel...</p></div></section>';
+
+        Promise.all([CMS.fetchDetail(slug), CMS.fetchPublished()]).then(function (results) {
+            var article = results[0];
+            var all = results[1] || [];
+
+            if (!article) {
+                renderDetailNotFound();
+                return;
+            }
+
+            var related = all.filter(function (item) {
+                return item.slug !== article.slug;
+            }).slice(0, 3);
+
+            document.title = article.judul + " — Artikel MTs Hidayatul Muta'allimin";
+            setMeta("name", "description", article.ringkasan);
+            setMeta("property", "og:title", article.judul + " — Artikel MTs Hidayatul Muta'allimin");
+            setMeta("property", "og:description", article.ringkasan);
+            setMeta("property", "og:type", "article");
+            var canonical = document.head.querySelector('link[rel="canonical"]');
+            if (canonical) {
+                canonical.setAttribute("href", window.location.origin + "/artikel?slug=" + encodeURIComponent(article.slug));
+            }
+            if (article.gambar) {
+                var imgUrl = /^https?:\/\//i.test(article.gambar) ? article.gambar : window.location.origin + "/" + article.gambar.replace(/^\/+/, "");
+                setMeta("property", "og:image", imgUrl);
+                setMeta("name", "twitter:image", imgUrl);
+            }
+            setMeta("property", "article:published_time", article.tanggal);
+
+            var relatedHtml = "";
+            if (related.length) {
+                relatedHtml =
+                    '<div class="sidebar-card">' +
+                    '<h3>Artikel Lainnya</h3>' +
+                    '<div class="related-list">' +
+                    related.map(function (item) {
+                        return (
+                            '<a class="related-item" href="' + escapeHtml(CMS.detailUrl(item.slug)) + '">' +
+                            '<img src="' + escapeHtml(item.gambar) + '" alt="' + escapeHtml(item.judul) + '" loading="lazy">' +
+                            '<span>' + escapeHtml(item.judul) + '</span>' +
+                            '</a>'
+                        );
+                    }).join("") +
+                    '</div></div>';
+            }
+
+            main.innerHTML =
+                '<section class="page-hero" aria-label="Detail artikel">' +
+                '  <div class="container">' +
+                '    <nav class="breadcrumb" aria-label="Breadcrumb">' +
+                '      <a href="/">Home</a><span aria-hidden="true">/</span>' +
+                '      <a href="/artikel">Artikel</a><span aria-hidden="true">/</span>' +
+                '      <span aria-current="page">' + escapeHtml(article.judul) + '</span>' +
+                '    </nav>' +
+                '    <div class="page-hero-panel">' +
+                '      <div class="page-hero-copy">' +
+                '        <span class="hero-eyebrow">' + escapeHtml(article.kategori) + '</span>' +
+                '        <h1 class="page-hero-title">' + escapeHtml(article.judul) + '</h1>' +
+                '        <p class="page-hero-lead">Ditulis oleh ' + escapeHtml(article.penulis) + ' · ' + escapeHtml(article.tanggalTampil) + '</p>' +
+                '      </div>' +
+                '      <div class="page-hero-art" aria-hidden="true">' +
+                '        <span class="clay-tile clay-tile--pink"><i class="fas fa-newspaper"></i></span>' +
+                '        <span class="clay-tile clay-tile--lavender"><i class="fas fa-calendar-alt"></i></span>' +
+                '        <span class="clay-tile clay-tile--peach"><i class="fas fa-tag"></i></span>' +
+                '      </div>' +
+                '    </div>' +
+                '  </div>' +
+                '</section>' +
+                '<section class="section">' +
+                '  <div class="container"><div class="article-layout">' +
+                '    <article class="article-card">' +
+                (article.gambar
+                    ? '      <figure class="article-hero-media"><img src="' + escapeHtml(article.gambar) + '" alt="' + escapeHtml(article.judul) + '"></figure>'
+                    : '') +
+                '      <div class="article-meta-bar">' +
+                '        <span class="article-meta-item"><i class="fas fa-user" aria-hidden="true"></i> <span>' + escapeHtml(article.penulis) + '</span></span>' +
+                '        <span class="article-meta-item"><i class="fas fa-tag" aria-hidden="true"></i> <span>' + escapeHtml(article.kategori) + '</span></span>' +
+                '        <span class="article-meta-item"><i class="fas fa-calendar" aria-hidden="true"></i> <time datetime="' + escapeHtml(article.tanggal) + '">' + escapeHtml(article.tanggalTampil) + '</time></span>' +
+                '      </div>' +
+                '      <div class="article-prose">' + article.konten + '</div>' +
+                '      <div class="article-nav">' +
+                '        <a class="btn btn-outline-dark" href="/artikel"><i class="fas fa-arrow-left" aria-hidden="true"></i> Kembali ke Daftar Berita</a>' +
+                '      </div>' +
+                '    </article>' +
+                '    <aside class="article-sidebar" aria-label="Informasi artikel">' +
+                '      <div class="sidebar-card">' +
+                '        <h3>Bagikan Artikel</h3>' +
+                '        <div class="share-list" data-share-bar data-share-title="' + escapeHtml(article.judul) + '">' +
+                '          <a id="share-wa" class="share-btn" href="#" target="_blank" rel="noopener" aria-label="Bagikan ke WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>' +
+                '          <a id="share-fb" class="share-btn" href="#" target="_blank" rel="noopener" aria-label="Bagikan ke Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>' +
+                '          <a id="share-ig" class="share-btn" href="#" target="_blank" rel="noopener" aria-label="Bagikan ke Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>' +
+                '          <a id="share-yt" class="share-btn" href="#" target="_blank" rel="noopener" aria-label="Bagikan ke YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>' +
+                '          <a id="share-linkin" class="share-btn" href="#" target="_blank" rel="noopener" aria-label="Bagikan ke LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>' +
+                '        </div>' +
+                '      </div>' +
+                relatedHtml +
+                '    </aside>' +
+                '  </div></div>' +
+                '</section>';
+
+            wireShare();
+        }).catch(function () {
+            renderDetailNotFound("Gagal memuat artikel. Periksa koneksi internet Anda lalu coba lagi.");
+        });
+    }
 })();

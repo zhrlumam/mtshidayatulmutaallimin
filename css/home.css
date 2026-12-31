@@ -200,10 +200,12 @@ button {
     padding: 12px 24px;
     border: 1.5px solid transparent;
     border-radius: var(--pill);
+    font-family: inherit;
     font-size: 0.95rem;
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.2;
+    text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
     transition: transform var(--base) var(--ease), background-color var(--base) var(--ease),
@@ -271,6 +273,19 @@ button {
 .btn-outline:hover {
     background-color: var(--plum-tint);
     border-color: rgba(70, 2, 47, 0.4);
+}
+
+.btn-outline-dark {
+    background-color: #ffffff;
+    color: var(--plum);
+    border-color: rgba(70, 2, 47, 0.24);
+    box-shadow: 0 10px 22px -18px rgba(70, 2, 47, 0.55);
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--plum-tint);
+    border-color: rgba(70, 2, 47, 0.45);
+    color: var(--plum);
 }
 
 .btn-sm {
