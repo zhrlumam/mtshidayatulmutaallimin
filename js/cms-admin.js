@@ -202,16 +202,41 @@
         });
     }
 
-    function showLogin(configMissing, message) {
+    /**
+     * Menyusun catatan konfigurasi dari status /api/auth/session.
+     * Hanya menyebut NAMA variabel yang belum terbaca di deployment (tanpa nilai).
+     */
+    function buildConfigNote(data) {
+        if (!data || typeof data !== "object") return "";
+        var missing = [];
+        if (Array.isArray(data.missingAdmin)) missing = missing.concat(data.missingAdmin);
+        if (Array.isArray(data.missingGithub)) missing = missing.concat(data.missingGithub);
+        if (data.configured === false && missing.length === 0) {
+            missing = ["ADMIN_USERNAME", "ADMIN_PASSWORD", "SESSION_SECRET"];
+        }
+        if (missing.length === 0) return "";
+
+        var groups = [];
+        if (Array.isArray(data.missingAdmin) && data.missingAdmin.length) groups.push("admin: " + data.missingAdmin.join(", "));
+        if (Array.isArray(data.missingGithub) && data.missingGithub.length) groups.push("GitHub: " + data.missingGithub.join(", "));
+        var detail = groups.length ? " (" + groups.join("; ") + ")" : "";
+
+        return "Konfigurasi server belum lengkap. Variabel berikut belum terbaca di deployment Vercel" + detail +
+            ". Isi Environment Variables tersebut untuk environment Production, lalu lakukan Redeploy.";
+    }
+
+    function showLogin(configData, message) {
         el.cmsUserChip.hidden = true;
         el.cmsLogoutBtn.hidden = true;
         hideAlert(el.loginError);
         if (message) showAlert(el.loginError, message);
 
-        if (configMissing) {
-            el.loginConfigNote.textContent = "Akun admin belum dikonfigurasi di Vercel. Atur Environment Variables ADMIN_USERNAME, ADMIN_PASSWORD, SESSION_SECRET, GITHUB_TOKEN, dan GITHUB_REPO.";
+        var note = buildConfigNote(configData);
+        if (note) {
+            el.loginConfigNote.textContent = note;
             el.loginConfigNote.hidden = false;
         } else {
+            el.loginConfigNote.textContent = "";
             el.loginConfigNote.hidden = true;
         }
         showView("login");
@@ -223,7 +248,7 @@
         state.articles = [];
         state.sha = null;
         state.editingId = null;
-        showLogin(false, message || "Sesi Anda telah berakhir. Silakan masuk kembali.");
+        showLogin(null, message || "Sesi Anda telah berakhir. Silakan masuk kembali.");
     }
 
     function showDashboard() {
@@ -891,10 +916,15 @@
                 state.session = { username: res.username || username };
                 await enterApp();
             } catch (err) {
-                showAlert(el.loginError, err.message || "Gagal masuk.");
                 if (err.code === "NOT_CONFIGURED") {
-                    el.loginConfigNote.textContent = err.message;
-                    el.loginConfigNote.hidden = false;
+                    // Jangan tampilkan pesan yang sama dua kali: cukup perbarui kotak info konfigurasi.
+                    hideAlert(el.loginError);
+                    if (el.loginConfigNote.hidden && err.message) {
+                        el.loginConfigNote.textContent = err.message + " Setelah mengisi Environment Variables di Vercel (Production), lakukan Redeploy.";
+                        el.loginConfigNote.hidden = false;
+                    }
+                } else {
+                    showAlert(el.loginError, err.message || "Gagal masuk.");
                 }
             } finally {
                 el.loginSubmit.disabled = false;
@@ -911,7 +941,7 @@
             state.sha = null;
             state.editingId = null;
             closePreview();
-            showLogin(false);
+            showLogin(null);
             toast("Anda telah keluar.", "success");
         });
 
@@ -1094,9 +1124,9 @@
                 await enterApp();
                 return;
             }
-            showLogin(Boolean(data && data.configured === false));
+            showLogin(data);
         } catch (err) {
-            showLogin(false, err.message || "Gagal memeriksa sesi login.");
+            showLogin(null, err.message || "Gagal memeriksa sesi login.");
         }
     }
 

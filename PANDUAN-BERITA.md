@@ -132,7 +132,7 @@ Jika ingin mencoba via HTTP lokal biasa, set `FORCE_SECURE_COOKIE=0` agar cookie
 | --- | --- | --- | --- |
 | `/api/auth/login` | POST | Publik (rate-limited) | Login admin, memasang cookie sesi `HttpOnly`, `Secure`, `SameSite=Lax`. |
 | `/api/auth/logout` | POST | Publik | Menghapus cookie sesi. |
-| `/api/auth/session` | GET | Publik | Mengecek status login (`authenticated`, `configured`). |
+| `/api/auth/session` | GET | Publik | Mengecek status login (`authenticated`, `configured`) sekaligus daftar **nama** variabel yang belum terbaca di deployment (`missingAdmin`, `missingGithub`, `githubConfigured`) untuk diagnosis. |
 | `/api/articles` | GET | Publik | Tanpa parameter: daftar artikel **published** (tanpa `konten`). Dengan `?slug=` atau `?id=`: detail artikel published. Bila login admin: semua artikel + `konten` + `sha`. |
 | `/api/articles` | POST | **Admin** | Membuat artikel baru (draft/published). |
 | `/api/articles` | PUT | **Admin** | Memperbarui artikel, atau aksi cepat `{ id, action: "publish" \| "unpublish", sha }`. |
@@ -168,7 +168,7 @@ Keamanan yang diterapkan:
 
 | Gejala | Penyebab umum |
 | --- | --- |
-| Login gagal dengan pesan "Akun admin belum dikonfigurasi" | `ADMIN_USERNAME` / `ADMIN_PASSWORD` belum diisi di Vercel, atau belum Redeploy. |
+| Login gagal dengan pesan "belum dikonfigurasi" / halaman login menyebut "Konfigurasi server belum lengkap" | Variabel yang disebut belum terbaca di deployment. Buka `/api/auth/session` untuk melihat daftar `missingAdmin`/`missingGithub`. Pastikan variabel diisi di environment **Production**, nama variabel persis, lalu **Redeploy** deployment teratas (mengubah env tidak mengubah deployment lama). |
 | Muncul pesan "Konfigurasi GitHub belum lengkap" / "Akses ke GitHub ditolak" | `GITHUB_TOKEN` / `GITHUB_REPO` salah, token kedaluwarsa, atau izin Contents bukan Read and write. |
 | "Data telah diubah oleh admin lain" | SHA file di GitHub sudah berubah; muat ulang daftar lalu simpan ulang. |
 | Artikel tidak kunjung muncul di website | Pastikan status **Terbit** dan tunggu deploy Vercel selesai; cek tab Deployments di Vercel. |
