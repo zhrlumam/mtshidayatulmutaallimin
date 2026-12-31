@@ -1,0 +1,81 @@
+<%- include('partials/top') %>
+
+<section id="viewDashboard">
+    <div class="cms-head">
+        <div>
+            <span class="eyebrow">Dashboard</span>
+            <h1 class="section-title">Dashboard CMS</h1>
+            <p class="cms-muted" style="margin: 0;">Ringkasan konten website. Artikel terbit otomatis muncul di halaman
+                Artikel &amp; Informasi; foto galeri tampil di halaman Galeri.</p>
+        </div>
+        <div class="cms-btn-row">
+            <button type="button" class="btn btn-outline-dark btn-sm" id="dashRefreshBtn">
+                <i class="fas fa-sync-alt" aria-hidden="true"></i> Muat Ulang
+            </button>
+            <a class="btn btn-primary" href="/admin/artikel/tambah">
+                <i class="fas fa-plus" aria-hidden="true"></i> Tambah Artikel Baru
+            </a>
+        </div>
+    </div>
+
+    <div class="cms-stats" aria-label="Ringkasan konten">
+        <div class="cms-stat">
+            <span class="cms-stat-label">Total Artikel</span>
+            <strong id="statTotalArtikel">0</strong>
+        </div>
+        <div class="cms-stat">
+            <span class="cms-stat-label">Terbit</span>
+            <strong id="statPublished">0</strong>
+        </div>
+        <div class="cms-stat">
+            <span class="cms-stat-label">Draft</span>
+            <strong id="statDraft">0</strong>
+        </div>
+        <div class="cms-stat">
+            <span class="cms-stat-label">Gambar Galeri</span>
+            <strong id="statGallery">0</strong>
+        </div>
+    </div>
+
+    <div class="cms-alert cms-alert--error" id="dashAlert" role="alert" hidden></div>
+
+    <div class="cms-card">
+        <div class="cms-head" style="margin-bottom: 12px;">
+            <div>
+                <h2 class="cms-card-title" style="margin-bottom: 2px;">Artikel Terbaru</h2>
+                <p class="cms-muted cms-small" style="margin: 0;">5 artikel terakhir berdasarkan tanggal terbit.</p>
+            </div>
+            <a class="btn btn-outline-dark btn-sm" href="/admin/artikel">Kelola Semua Artikel</a>
+        </div>
+        <div class="cms-table-wrap" id="dashTableWrap">
+            <table class="cms-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Artikel</th>
+                        <th scope="col">Kategori</th>
+                        <th scope="col">Tanggal</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" style="text-align: right;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="dashTableBody"></tbody>
+            </table>
+        </div>
+        <div class="article-empty" id="dashEmpty" hidden>
+            <strong>Belum ada artikel</strong>
+            Klik <em>Tambah Artikel Baru</em> untuk membuat berita pertama.
+        </div>
+        <p class="search-status" id="dashLoading" hidden>Memuat artikel...</p>
+    </div>
+
+    <div class="cms-card">
+        <h2 class="cms-card-title">Pintasan</h2>
+        <div class="cms-btn-row">
+            <a class="btn btn-outline-dark" href="/admin/artikel/tambah"><i class="fas fa-pen" aria-hidden="true"></i> Tulis Artikel</a>
+            <a class="btn btn-outline-dark" href="/admin/galeri"><i class="fas fa-images" aria-hidden="true"></i> Kelola Galeri</a>
+            <a class="btn btn-outline-dark" href="/admin/pengaturan"><i class="fas fa-cog" aria-hidden="true"></i> Pengaturan Website &amp; SEO</a>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/bottom') %>

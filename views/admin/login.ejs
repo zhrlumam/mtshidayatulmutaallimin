@@ -1,0 +1,31 @@
+<%- include('partials/top') %>
+
+<section class="cms-login" id="viewLogin">
+    <div class="cms-login-card">
+        <span class="hero-eyebrow">Area Admin</span>
+        <h1 class="section-title">Masuk ke CMS Madrasah</h1>
+        <p class="cms-muted">Kelola berita, artikel, dan galeri madrasah tanpa database. Perubahan disimpan langsung ke
+            repository GitHub dan tayang otomatis di website.</p>
+
+        <div class="cms-alert cms-alert--info" id="loginConfigNote" hidden></div>
+        <div class="cms-alert cms-alert--error" id="loginError" role="alert" hidden></div>
+
+        <form id="loginForm" autocomplete="on" novalidate>
+            <div class="cms-field">
+                <label for="loginUsername">Username Admin</label>
+                <input id="loginUsername" name="username" type="text" autocomplete="username" required>
+            </div>
+            <div class="cms-field">
+                <label for="loginPassword">Password Admin</label>
+                <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="loginSubmit">
+                <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Masuk
+            </button>
+        </form>
+        <p class="cms-hint" style="margin-top: 14px;">Sesi login disimpan pada cookie aman (HttpOnly, SameSite=Lax)
+            selama 8 jam. Jangan bagikan akun admin kepada pihak yang tidak berwenang.</p>
+    </div>
+</section>
+
+<%- include('partials/bottom') %>

@@ -1,9 +1,58 @@
 {
   "cleanUrls": true,
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "views/**"
+    }
+  },
   "rewrites": [
     {
       "source": "/data/:path*",
       "destination": "/api/blocked"
+    },
+    {
+      "source": "/",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/profil",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/informasi",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/artikel",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/artikel/:slug",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/galeri",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/kontak",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/admin",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/index"
     }
   ]
 }

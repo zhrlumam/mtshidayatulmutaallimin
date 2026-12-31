@@ -1,0 +1,30 @@
+<header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Navigasi utama">
+        <a class="brand" href="/" aria-label="<%= site.siteNameFull %> — Beranda">
+            <span class="brand-mark">
+                <img loading="lazy" src="/images/logo.png" alt="" width="40" height="40">
+            </span>
+            <span class="brand-text">
+                <strong><%= site.siteName %></strong>
+                <small>Bugoharjo · Pucuk · Lamongan</small>
+            </span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-controls="primaryMenu" aria-expanded="false"
+            aria-label="Buka menu navigasi">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+
+        <div class="nav-panel" id="primaryMenu">
+            <ul class="nav-links">
+                <% navItems.forEach(function (item) { %>
+                <li><a href="<%= item.href %>"<%- active === item.key ? ' aria-current="page"' : '' %>><%= item.label %></a></li>
+                <% }); %>
+            </ul>
+            <a class="btn btn-primary btn-sm" href="/ppdb"<%- active === 'ppdb' ? ' aria-current="page"' : '' %>>PPDB
+                <i class="fas fa-arrow-right icon icon--arrow" aria-hidden="true"></i>
+            </a>
+        </div>
+    </nav>
+</header>

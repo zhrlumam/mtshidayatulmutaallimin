@@ -1,0 +1,181 @@
+<%- include('partials/top') %>
+
+<section id="viewEditor">
+    <a class="cms-back" id="editorBackLink" href="/admin/artikel">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i> Kembali ke Daftar Artikel
+    </a>
+    <div class="cms-head">
+        <div>
+            <span class="eyebrow">Editor Artikel</span>
+            <h1 class="section-title" id="editorHeading"><%= editId ? 'Edit Artikel' : 'Tambah Artikel Baru' %></h1>
+            <p class="cms-muted" style="margin: 0;">Lengkapi data artikel, tulis isi berita, lalu simpan sebagai
+                draft atau terbitkan.</p>
+        </div>
+        <span class="cms-badge cms-badge--draft" id="editorStatusBadge"><%= editId ? 'Memuat...' : 'Belum disimpan' %></span>
+    </div>
+
+    <div class="cms-alert cms-alert--error" id="editorAlert" role="alert" hidden></div>
+
+    <form id="editorForm" class="cms-editor-grid" data-edit-id="<%= editId || '' %>" novalidate>
+        <!-- Kolom utama -->
+        <div class="cms-editor-main">
+            <div class="cms-card">
+                <div class="cms-field">
+                    <label for="fJudul">Judul Artikel <span class="cms-req">*</span></label>
+                    <input id="fJudul" type="text" maxlength="220" placeholder="Contoh: Peringatan Maulid Nabi Muhammad SAW 1447 H" autocomplete="off">
+                </div>
+
+                <div class="cms-field">
+                    <label for="fSlug">Slug URL</label>
+                    <div class="cms-slug-input">
+                        <span>/artikel/</span>
+                        <input id="fSlug" type="text" maxlength="100" placeholder="otomatis-dari-judul" autocomplete="off" spellcheck="false">
+                    </div>
+                    <span class="cms-hint" id="slugHint">Kosongkan agar slug dibuat otomatis dari judul. Gunakan huruf kecil, angka, dan tanda hubung.</span>
+                </div>
+
+                <div class="cms-field" style="margin-bottom: 8px;">
+                    <label>Isi Artikel <span class="cms-req">*</span></label>
+                    <div class="cms-editor" id="editorWrap">
+                        <div class="cms-toolbar" role="toolbar" aria-label="Alat format teks">
+                            <button type="button" class="cms-tb-btn" data-cmd="undo" title="Undo" aria-label="Undo"><i class="fas fa-undo" aria-hidden="true"></i></button>
+                            <button type="button" class="cms-tb-btn" data-cmd="redo" title="Redo" aria-label="Redo"><i class="fas fa-redo" aria-hidden="true"></i></button>
+                            <span class="cms-tb-sep" aria-hidden="true"></span>
+                            <label class="visually-hidden" for="blockFormat">Format paragraf</label>
+                            <select id="blockFormat" title="Format paragraf" aria-label="Format paragraf">
+                                <option value="p">Paragraf</option>
+                                <option value="h1">Judul 1 (H1)</option>
+                                <option value="h2">Judul 2 (H2)</option>
+                                <option value="h3">Judul 3 (H3)</option>
+                            </select>
+                            <label class="visually-hidden" for="alignFormat">Perataan teks</label>
+                            <select id="alignFormat" title="Perataan teks" aria-label="Perataan teks">
+                                <option value="justifyLeft">Rata Kiri</option>
+                                <option value="justifyCenter">Rata Tengah</option>
+                                <option value="justifyRight">Rata Kanan</option>
+                                <option value="justifyFull">Rata Kanan-Kiri</option>
+                            </select>
+                            <span class="cms-tb-sep" aria-hidden="true"></span>
+                            <button type="button" class="cms-tb-btn" data-cmd="bold" title="Tebal (Bold)" aria-label="Tebal"><i class="fas fa-bold" aria-hidden="true"></i></button>
+                            <button type="button" class="cms-tb-btn" data-cmd="italic" title="Miring (Italic)" aria-label="Miring"><i class="fas fa-italic" aria-hidden="true"></i></button>
+                            <button type="button" class="cms-tb-btn" data-cmd="underline" title="Garis Bawah (Underline)" aria-label="Garis bawah"><i class="fas fa-underline" aria-hidden="true"></i></button>
+                            <span class="cms-tb-sep" aria-hidden="true"></span>
+                            <button type="button" class="cms-tb-btn" data-cmd="insertUnorderedList" title="Daftar Bullet" aria-label="Daftar bullet"><i class="fas fa-list-ul" aria-hidden="true"></i></button>
+                            <button type="button" class="cms-tb-btn" data-cmd="insertOrderedList" title="Daftar Bernomor" aria-label="Daftar bernomor"><i class="fas fa-list-ol" aria-hidden="true"></i></button>
+                            <span class="cms-tb-sep" aria-hidden="true"></span>
+                            <button type="button" class="cms-tb-btn" id="insertLinkBtn" title="Sisipkan Tautan" aria-label="Sisipkan tautan"><i class="fas fa-link" aria-hidden="true"></i></button>
+                            <button type="button" class="cms-tb-btn" id="insertImageBtn" title="Sisipkan Gambar" aria-label="Sisipkan gambar"><i class="fas fa-image" aria-hidden="true"></i></button>
+                            <label class="visually-hidden" for="imageSizeSelect">Ukuran gambar</label>
+                            <select id="imageSizeSelect" title="Ukuran gambar (pilih gambar di editor untuk mengubah ukuran)" aria-label="Ukuran gambar">
+                                <option value="">Ukuran asli</option>
+                                <option value="30%">Kecil (30%)</option>
+                                <option value="50%">Sedang (50%)</option>
+                                <option value="75%">Besar (75%)</option>
+                                <option value="100%">Penuh (100%)</option>
+                            </select>
+                            <span class="cms-tb-sep" aria-hidden="true"></span>
+                            <button type="button" class="cms-tb-btn" data-cmd="removeFormat" title="Hapus Format" aria-label="Hapus format"><i class="fas fa-eraser" aria-hidden="true"></i></button>
+                        </div>
+                        <div class="cms-editor-area" id="kontenEditor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Isi artikel"></div>
+                    </div>
+                    <span class="cms-hint">Gunakan tombol toolbar untuk memformat teks. Klik gambar di dalam editor lalu
+                        ubah <em>Ukuran gambar</em> untuk mengatur lebarnya.</span>
+                    <input type="file" id="contentImageInput" accept="image/jpeg,image/png,image/webp" hidden>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kolom samping -->
+        <aside class="cms-editor-side">
+            <div class="cms-card">
+                <h2 class="cms-card-title">Publikasi</h2>
+                <div class="cms-btn-row">
+                    <button type="button" class="btn btn-outline-dark btn-sm" id="previewBtn">
+                        <i class="fas fa-eye" aria-hidden="true"></i> Preview
+                    </button>
+                    <a class="btn btn-outline-dark btn-sm" id="viewLiveBtn" href="#" target="_blank" rel="noopener" hidden>
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i> Lihat Artikel
+                    </a>
+                </div>
+                <div class="cms-publish-actions">
+                    <button type="button" class="btn btn-outline-dark" id="saveDraftBtn">
+                        <i class="fas fa-save" aria-hidden="true"></i> Simpan Draft
+                    </button>
+                    <button type="button" class="btn btn-primary" id="publishBtn">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i> Terbitkan Artikel
+                    </button>
+                    <button type="button" class="btn btn-outline-dark" id="unpublishBtn" hidden>
+                        <i class="fas fa-eye-slash" aria-hidden="true"></i> Batalkan Publikasi
+                    </button>
+                </div>
+                <p class="cms-hint" id="publishHint">Draft belum tampil di website. Klik <em>Terbitkan Artikel</em>
+                    setelah semua data lengkap.</p>
+            </div>
+
+            <div class="cms-card">
+                <h2 class="cms-card-title">Detail Artikel</h2>
+                <div class="cms-field">
+                    <label for="fTanggal">Tanggal Terbit <span class="cms-req">*</span></label>
+                    <input id="fTanggal" type="date" required>
+                </div>
+                <div class="cms-field">
+                    <label for="fKategori">Kategori <span class="cms-req">*</span></label>
+                    <input id="fKategori" type="text" list="kategoriOptions" maxlength="60" placeholder="Kegiatan, Prestasi, Teknologi..." autocomplete="off">
+                    <datalist id="kategoriOptions">
+                        <option value="Kegiatan"></option>
+                        <option value="Prestasi"></option>
+                        <option value="Teknologi"></option>
+                        <option value="Pengumuman"></option>
+                    </datalist>
+                </div>
+                <div class="cms-field" style="margin-bottom: 0;">
+                    <label for="fPenulis">Penulis <span class="cms-req">*</span></label>
+                    <input id="fPenulis" type="text" maxlength="100" placeholder="Nama penulis" autocomplete="off">
+                </div>
+            </div>
+
+            <div class="cms-card">
+                <h2 class="cms-card-title">Gambar Utama</h2>
+                <div class="cms-cover" id="coverPreview">
+                    <div class="cms-cover-empty" id="coverEmpty">
+                        <i class="fas fa-image" aria-hidden="true"></i>
+                        <span>Belum ada gambar utama</span>
+                    </div>
+                    <img id="coverImg" alt="Preview gambar utama" hidden>
+                </div>
+                <input id="fGambar" type="hidden">
+                <input type="file" id="coverInput" accept="image/jpeg,image/png,image/webp" hidden>
+                <button type="button" class="btn btn-outline-dark btn-sm btn-block" id="coverUploadBtn">
+                    <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i> Pilih &amp; Unggah Gambar
+                </button>
+                <span class="cms-hint" id="coverStatus">Format JPG/JPEG, PNG, atau WebP. Maksimal 3 MB. Gambar
+                    diunggah ke repository GitHub pada folder <code>assets/images/artikel/</code>.</span>
+            </div>
+
+            <div class="cms-card">
+                <h2 class="cms-card-title">Ringkasan</h2>
+                <div class="cms-field" style="margin-bottom: 0;">
+                    <label for="fRingkasan">Ringkasan Singkat <span class="cms-req">*</span></label>
+                    <textarea id="fRingkasan" maxlength="600" rows="4" placeholder="1-2 kalimat ringkasan untuk kartu berita..."></textarea>
+                    <span class="cms-hint">Tampil pada kartu daftar berita dan deskripsi SEO. Maksimal 600 karakter.</span>
+                </div>
+            </div>
+        </aside>
+    </form>
+
+    <!-- MODAL PREVIEW -->
+    <div class="cms-modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle" hidden>
+        <div class="cms-modal-backdrop" data-close-preview></div>
+        <div class="cms-modal-panel">
+            <div class="cms-modal-head">
+                <h2 id="previewTitle">Preview Artikel</h2>
+                <button type="button" class="cms-icon-btn" id="previewCloseBtn" aria-label="Tutup preview">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="cms-modal-body" id="previewBody"></div>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/bottom') %>

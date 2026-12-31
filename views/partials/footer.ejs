@@ -1,0 +1,99 @@
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="/" aria-label="<%= site.siteNameFull %> — Beranda">
+                    <span class="brand-mark">
+                        <img src="/images/logo.png" alt="" width="40" height="40" loading="lazy">
+                    </span>
+                    <span class="brand-text">
+                        <strong><%= site.siteName %></strong>
+                        <small>Bugoharjo · Pucuk · Lamongan</small>
+                    </span>
+                </a>
+                <p class="footer-about">
+                    Sekolah menengah yang mengedepankan aspek agama, akhlak, dan teknologi untuk membentuk
+                    generasi berilmu dan berakhlak mulia.
+                </p>
+                <div class="social-list">
+                    <a href="https://wa.me/<%= site.whatsapp %>" aria-label="WhatsApp <%= site.siteName %>"
+                        target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                    </a>
+                    <% if (site.social.facebook) { %>
+                    <a href="<%= site.social.facebook %>" aria-label="Facebook <%= site.siteName %>"
+                        target="_blank" rel="noopener">
+                        <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                    </a>
+                    <% } %>
+                    <% if (site.social.instagram) { %>
+                    <a href="<%= site.social.instagram %>"
+                        aria-label="Instagram <%= site.siteName %>" target="_blank" rel="noopener">
+                        <i class="fab fa-instagram" aria-hidden="true"></i>
+                    </a>
+                    <% } %>
+                    <% if (site.social.youtube) { %>
+                    <a href="<%= site.social.youtube %>"
+                        aria-label="YouTube <%= site.siteName %>" target="_blank" rel="noopener">
+                        <i class="fab fa-youtube" aria-hidden="true"></i>
+                    </a>
+                    <% } %>
+                </div>
+            </div>
+
+            <nav aria-label="Tautan footer">
+                <h4 class="footer-title">Navigasi</h4>
+                <div class="footer-links">
+                    <a href="/">Home</a>
+                    <a href="/#profil">Profil</a>
+                    <a href="/#fasilitas">Fasilitas</a>
+                    <a href="/artikel">Artikel</a>
+                    <a href="/galeri">Galeri</a>
+                    <a href="/ekstrakulikuler">Ekstrakurikuler</a>
+                    <a href="/kontak">Kontak</a>
+                </div>
+            </nav>
+
+            <div>
+                <h4 class="footer-title">Kontak</h4>
+                <ul class="footer-contact">
+                    <li>
+                        <span class="footer-contact-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span>
+                        <span><%= site.address %></span>
+                    </li>
+                    <li>
+                        <span class="footer-contact-icon"><i class="fas fa-phone-alt" aria-hidden="true"></i></span>
+                        <span><a href="tel:<%= site.phoneIntl %>"><%= site.phone %></a></span>
+                    </li>
+                    <li>
+                        <span class="footer-contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+                        <span><a href="mailto:<%= site.email %>"><%= site.email %></a></span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-card">
+                <h4 class="footer-title">Ada Pertanyaan?</h4>
+                <p>Ingin bertanya tentang madrasah? Tim kami siap membantu melalui WhatsApp.</p>
+                <a class="btn btn-block" href="https://wa.me/<%= site.whatsapp %>" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                    Chat via WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"><%= currentYear %></span> <%= site.footerName %>. Seluruh hak cipta
+                dilindungi.</p>
+            <p>Dikembangkan oleh <a href="#main">Team IT Hidmut</a></p>
+        </div>
+    </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a class="wa-float" href="https://wa.me/<%= site.whatsapp %>" target="_blank" rel="noopener"
+    aria-label="Chat dengan kami via WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    <span>Chat Kami</span>
+</a>

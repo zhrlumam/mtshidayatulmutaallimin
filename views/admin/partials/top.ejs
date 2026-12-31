@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#46022f">
+    <title><%= pageTitle %> — CMS <%= site.siteName %></title>
+    <link rel="shortcut icon" href="/images/logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+        integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/pages.css">
+    <link rel="stylesheet" href="/css/cms.css">
+</head>
+
+<body class="cms-body" data-admin-page="<%= adminPage %>">
+    <a class="skip-link" href="#cmsApp">Lewati ke konten utama</a>
+
+    <!-- ================= TOPBAR ================= -->
+    <header class="cms-topbar" id="cmsTopbar">
+        <div class="cms-topbar-inner">
+            <a class="cms-brand" href="/admin" aria-label="CMS <%= site.siteName %>">
+                <span class="cms-brand-mark">
+                    <img src="/images/logo.png" alt="" width="34" height="34">
+                </span>
+                <span>
+                    <strong>CMS Madrasah</strong>
+                    <small><%= site.siteName %></small>
+                </span>
+            </a>
+
+            <% if (admin) { %>
+            <nav class="cms-nav" id="cmsNav" aria-label="Menu CMS">
+                <a class="cms-nav-btn<%- adminActive === 'dashboard' ? ' is-active' : '' %>" href="/admin">
+                    <i class="fas fa-chart-pie" aria-hidden="true"></i> Dashboard
+                </a>
+                <a class="cms-nav-btn<%- adminActive === 'artikel' ? ' is-active' : '' %>" href="/admin/artikel">
+                    <i class="fas fa-newspaper" aria-hidden="true"></i> Artikel
+                </a>
+                <a class="cms-nav-btn<%- adminActive === 'galeri' ? ' is-active' : '' %>" href="/admin/galeri">
+                    <i class="fas fa-images" aria-hidden="true"></i> Galeri
+                </a>
+                <a class="cms-nav-btn<%- adminActive === 'pengaturan' ? ' is-active' : '' %>" href="/admin/pengaturan">
+                    <i class="fas fa-cog" aria-hidden="true"></i> Pengaturan
+                </a>
+            </nav>
+            <% } %>
+
+            <div class="cms-topbar-actions">
+                <a class="btn btn-outline-dark btn-sm" href="/" target="_blank" rel="noopener">
+                    <i class="fas fa-globe" aria-hidden="true"></i> Lihat Situs
+                </a>
+                <% if (admin) { %>
+                <span class="cms-user" id="cmsUserChip">
+                    <i class="fas fa-user-shield" aria-hidden="true"></i>
+                    <span id="cmsUserChipName"><%= admin.username %></span>
+                </span>
+                <button type="button" class="btn btn-primary btn-sm" id="cmsLogoutBtn">
+                    <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Keluar
+                </button>
+                <% } %>
+            </div>
+        </div>
+    </header>
+
+    <main class="cms-main" id="cmsApp">

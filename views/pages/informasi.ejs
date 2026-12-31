@@ -1,0 +1,98 @@
+        <section class="page-hero" aria-label="Pusat Informasi">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="/">Home</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Informasi</span>
+                </nav>
+                <div class="page-hero-panel">
+                    <div class="page-hero-copy">
+                        <span class="hero-eyebrow">Pusat Informasi</span>
+                        <h1 class="page-hero-title">Pengumuman, Agenda &amp; Unduhan</h1>
+                        <p class="page-hero-lead">
+                            Informasi resmi madrasah, jadwal kegiatan mendatang, serta dokumen yang dapat diunduh oleh siswa dan wali murid.
+                        </p>
+                    </div>
+                    <div class="page-hero-art" aria-hidden="true">
+                        <span class="clay-tile clay-tile--pink"><i class="fas fa-bullhorn"></i></span>
+                        <span class="clay-tile clay-tile--lavender"><i class="fas fa-calendar-alt"></i></span>
+                        <span class="clay-tile clay-tile--peach"><i class="fas fa-file-download"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="berita" aria-labelledby="beritaTitle">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Kabar Madrasah</span>
+                    <h2 class="section-title" id="beritaTitle">Berita &amp; Artikel Terbaru</h2>
+                    <p class="section-desc">Kegiatan, prestasi, dan perkembangan terbaru MTs Hidayatul Muta'allimin Bugoharjo.</p>
+                </div>
+                <div class="articles-grid" id="informasiBeritaGrid">
+                    <p class="search-status">Memuat berita...</p>
+                </div>
+                <p class="search-status" id="informasiBeritaStatus" role="status" aria-live="polite"></p>
+                <div class="load-more-wrap" id="informasiBeritaMoreWrap" hidden>
+                    <button type="button" class="btn btn-outline-dark" id="informasiBeritaMore">
+                        Muat Lebih Banyak
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="article-empty" id="informasiBeritaEmpty" hidden>
+                    <strong>Belum ada berita</strong>
+                    Berita yang diterbitkan akan tampil di sini.
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="padding-bottom: 0;">
+            <div class="container">
+                <div class="articles-head">
+                    <div class="articles-tools">
+                        <div class="search-box">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                            <label class="visually-hidden" for="informasiSearch">Cari informasi</label>
+                            <input id="informasiSearch" type="search" placeholder="Cari pengumuman, agenda, atau unduhan..." autocomplete="off">
+                        </div>
+                        <div class="filter-bar" id="informasiFilter" role="group" aria-label="Filter kategori informasi">
+                            <button type="button" class="filter-chip is-active" data-tab="all">Semua</button>
+                            <button type="button" class="filter-chip" data-tab="pengumuman">Pengumuman</button>
+                            <button type="button" class="filter-chip" data-tab="agenda">Agenda</button>
+                            <button type="button" class="filter-chip" data-tab="unduhan">Unduhan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="pengumuman">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Resmi</span>
+                    <h2 class="section-title">Pengumuman Madrasah</h2>
+                </div>
+                <div id="pengumumanList" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;"></div>
+            </div>
+        </section>
+
+        <section class="section" id="agenda">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Jadwal</span>
+                    <h2 class="section-title">Agenda Madrasah</h2>
+                </div>
+                <div id="agendaList" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;"></div>
+            </div>
+        </section>
+
+        <section class="section" id="unduhan">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Dokumen</span>
+                    <h2 class="section-title">Unduhan</h2>
+                </div>
+                <div id="unduhanList" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;"></div>
+            </div>
+        </section>
+    

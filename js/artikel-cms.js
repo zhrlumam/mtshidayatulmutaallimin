@@ -62,7 +62,8 @@
     }
 
     function detailUrl(slug) {
-        return "/artikel?slug=" + encodeURIComponent(slug);
+        // URL detail baru (SSR): /artikel/:slug
+        return "/artikel/" + encodeURIComponent(slug);
     }
 
     function legacyPublished() {

@@ -237,7 +237,9 @@
         applyGalleryFilter();
     }
 
-    if (galleryGrid) {
+    // Halaman /galeri versi EJS sudah merender item galeri dinamis di server
+    // (data-ssr-gallery). Fetch hanya dipakai pada halaman statis lama.
+    if (galleryGrid && !galleryGrid.hasAttribute("data-ssr-gallery")) {
         fetch("/api/gallery", {
             headers: { "Accept": "application/json" },
             cache: "no-store"

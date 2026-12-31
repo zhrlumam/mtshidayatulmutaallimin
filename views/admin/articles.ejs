@@ -1,0 +1,80 @@
+<%- include('partials/top') %>
+
+<section id="viewArticles">
+    <div class="cms-head">
+        <div>
+            <span class="eyebrow">Artikel</span>
+            <h1 class="section-title">Daftar Artikel</h1>
+            <p class="cms-muted" style="margin: 0;">Kelola draft dan artikel yang sudah terbit. Artikel terbit
+                otomatis muncul di halaman Artikel &amp; Informasi.</p>
+        </div>
+        <div class="cms-btn-row">
+            <button type="button" class="btn btn-outline-dark btn-sm" id="articlesRefreshBtn">
+                <i class="fas fa-sync-alt" aria-hidden="true"></i> Muat Ulang
+            </button>
+            <a class="btn btn-primary" href="/admin/artikel/tambah">
+                <i class="fas fa-plus" aria-hidden="true"></i> Tambah Artikel Baru
+            </a>
+        </div>
+    </div>
+
+    <div class="cms-alert cms-alert--error" id="dashAlert" role="alert" hidden></div>
+
+    <div class="cms-card">
+        <div class="cms-toolbar">
+            <div class="cms-search">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <label class="visually-hidden" for="dashSearch">Cari artikel</label>
+                <input id="dashSearch" type="search" placeholder="Cari judul, slug, penulis..." autocomplete="off">
+            </div>
+            <label class="visually-hidden" for="dashCategory">Filter kategori</label>
+            <select id="dashCategory" aria-label="Filter kategori">
+                <option value="">Semua Kategori</option>
+            </select>
+            <label class="visually-hidden" for="dashStatus">Filter status</label>
+            <select id="dashStatus" aria-label="Filter status">
+                <option value="">Semua Status</option>
+                <option value="published">Terbit</option>
+                <option value="draft">Draft</option>
+            </select>
+            <span class="cms-muted cms-small" id="dashCount" style="margin-left: auto;"></span>
+        </div>
+
+        <div class="cms-table-wrap">
+            <table class="cms-table" id="dashTable">
+                <thead>
+                    <tr>
+                        <th scope="col">Artikel</th>
+                        <th scope="col">Kategori</th>
+                        <th scope="col">Tanggal</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" style="text-align: right;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="dashTableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="article-empty" id="dashEmpty" hidden>
+            <strong>Belum ada artikel</strong>
+            Klik <em>Tambah Artikel Baru</em> untuk membuat berita pertama, atau ubah filter pencarian.
+        </div>
+        <p class="search-status" id="dashLoading" hidden>Memuat artikel...</p>
+    </div>
+
+    <!-- MODAL PREVIEW -->
+    <div class="cms-modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle" hidden>
+        <div class="cms-modal-backdrop" data-close-preview></div>
+        <div class="cms-modal-panel">
+            <div class="cms-modal-head">
+                <h2 id="previewTitle">Preview Artikel</h2>
+                <button type="button" class="cms-icon-btn" id="previewCloseBtn" aria-label="Tutup preview">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="cms-modal-body" id="previewBody"></div>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/bottom') %>

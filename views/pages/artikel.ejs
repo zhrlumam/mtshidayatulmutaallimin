@@ -1,0 +1,71 @@
+
+        <!-- ================= PAGE HERO ================= -->
+        <section class="page-hero" aria-label="Artikel">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="/">Home</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Artikel</span>
+                </nav>
+                <div class="page-hero-panel">
+                    <div class="page-hero-copy">
+                        <span class="hero-eyebrow">Kabar madrasah</span>
+                        <h1 class="page-hero-title">Artikel Terbaru</h1>
+                        <p class="page-hero-lead">
+                            Semua postingan prestasi, kegiatan, dan teknologi milik sekolah, dengan pencarian langsung.
+                        </p>
+                    </div>
+                    <div class="page-hero-art" aria-hidden="true">
+                        <span class="clay-tile clay-tile--peach"><i class="fas fa-newspaper"></i></span>
+                        <span class="clay-tile clay-tile--lavender"><i class="fas fa-search"></i></span>
+                        <span class="clay-tile clay-tile--ochre"><i class="fas fa-calendar"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ARTIKEL ================= -->
+        <section class="section" id="artikel">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Kabar Madrasah</span>
+                    <h2 class="section-title">Artikel terbaru</h2>
+                    <p class="section-desc">
+                        Postingan prestasi, kegiatan, dan teknologi milik sekolah MTs Hidayatul Muta'allimin Bugoharjo.
+                    </p>
+                </div>
+
+                <div class="articles-head">
+                    <div class="articles-tools">
+                        <div class="search-box">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                            <label class="visually-hidden" for="articleSearch">Cari artikel</label>
+                            <input id="articleSearch" type="search" placeholder="Cari berita atau artikel..." autocomplete="off">
+                        </div>
+                        <div class="filter-bar" id="categoryFilter" role="group" aria-label="Filter kategori berita"><%- typeof ssrFiltersHtml !== 'undefined' ? ssrFiltersHtml : '' %></div>
+                    </div>
+                </div>
+                <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
+
+                <div class="articles-layout" id="articlesLayout">
+<% if (typeof ssrArticlesHtml !== 'undefined' && ssrArticlesHtml) { %>
+<%- ssrArticlesHtml %>
+<% } else { %>
+                    <p class="search-status">Belum ada artikel yang diterbitkan.</p>
+<% } %>
+                </div>
+
+                <div class="load-more-wrap" id="loadMoreWrap"<%- typeof ssrHasMore !== 'undefined' && ssrHasMore ? '' : ' hidden' %>>
+                    <button type="button" class="btn btn-outline-dark" id="loadMoreBtn">
+                        Muat Lebih Banyak
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="article-empty" id="articleEmpty" hidden>
+                    <strong>Artikel tidak ditemukan</strong>
+                    Coba gunakan kata kunci lain, atau lihat seluruh artikel di halaman Artikel.
+                </div>
+            </div>
+        </section>
+    

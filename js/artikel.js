@@ -15,7 +15,8 @@
     var detailSlug = (params.get("slug") || "").trim();
 
     if (detailSlug) {
-        renderDetail(detailSlug);
+        // Kompatibilitas URL lama /artikel?slug=... -> /artikel/:slug (SSR).
+        window.location.replace("/artikel/" + encodeURIComponent(detailSlug));
         return;
     }
 

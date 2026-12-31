@@ -1,0 +1,152 @@
+<%- include('partials/top') %>
+
+<section id="viewSettings">
+    <div class="cms-head">
+        <div>
+            <span class="eyebrow">Pengaturan</span>
+            <h1 class="section-title">Pengaturan Website &amp; SEO</h1>
+            <p class="cms-muted" style="margin: 0;">Identitas madrasah, kontak, media sosial, dan metadata SEO.
+                Disimpan di <code>data/settings.json</code> pada repository GitHub.</p>
+        </div>
+        <div class="cms-btn-row">
+            <button type="button" class="btn btn-outline-dark btn-sm" id="settingsRefreshBtn">
+                <i class="fas fa-sync-alt" aria-hidden="true"></i> Muat Ulang
+            </button>
+        </div>
+    </div>
+
+    <div class="cms-alert cms-alert--error" id="settingsAlert" role="alert" hidden></div>
+
+    <form id="settingsForm" class="cms-settings-form" novalidate>
+        <div class="cms-card">
+            <h2 class="cms-card-title">Identitas Website</h2>
+            <div class="cms-settings-grid">
+                <div class="cms-field">
+                    <label for="sSiteName">Nama Singkat Madrasah</label>
+                    <input id="sSiteName" type="text" maxlength="120" autocomplete="off">
+                </div>
+                <div class="cms-field">
+                    <label for="sSiteNameFull">Nama Lengkap Madrasah</label>
+                    <input id="sSiteNameFull" type="text" maxlength="160" autocomplete="off">
+                </div>
+                <div class="cms-field">
+                    <label for="sTagline">Tagline / Slogan</label>
+                    <input id="sTagline" type="text" maxlength="160" autocomplete="off">
+                </div>
+                <div class="cms-field">
+                    <label for="sFooterName">Nama pada Hak Cipta Footer</label>
+                    <input id="sFooterName" type="text" maxlength="160" autocomplete="off">
+                </div>
+                <div class="cms-field cms-settings-full">
+                    <label for="sDescription">Deskripsi Singkat Website</label>
+                    <textarea id="sDescription" rows="3" maxlength="400"></textarea>
+                    <span class="cms-hint">Dipakai sebagai meta description bawaan dan deskripsi organisasi.</span>
+                </div>
+                <div class="cms-field cms-settings-full">
+                    <label for="sKeywords">Kata Kunci (pisahkan dengan koma)</label>
+                    <input id="sKeywords" type="text" maxlength="400" autocomplete="off">
+                </div>
+            </div>
+        </div>
+
+        <div class="cms-card">
+            <h2 class="cms-card-title">Kontak &amp; Alamat</h2>
+            <div class="cms-settings-grid">
+                <div class="cms-field cms-settings-full">
+                    <label for="sAddress">Alamat Lengkap (footer)</label>
+                    <textarea id="sAddress" rows="2" maxlength="300"></textarea>
+                </div>
+                <div class="cms-field">
+                    <label for="sStreetAddress">Alamat Jalan (SEO)</label>
+                    <input id="sStreetAddress" type="text" maxlength="200" autocomplete="off">
+                </div>
+                <div class="cms-field">
+                    <label for="sLocality">Kecamatan / Kota</label>
+                    <input id="sLocality" type="text" maxlength="100" autocomplete="off">
+                </div>
+                <div class="cms-field">
+                    <label for="sRegion">Provinsi / Wilayah</label>
+                    <input id="sRegion" type="text" maxlength="120" autocomplete="off">
+                </div>
+                <div class="cms-field">
+                    <label for="sPostalCode">Kode Pos</label>
+                    <input id="sPostalCode" type="text" maxlength="20" autocomplete="off">
+                </div>
+                <div class="cms-field">
+                    <label for="sPhone">Telepon (tampilan)</label>
+                    <input id="sPhone" type="text" maxlength="40" autocomplete="off" placeholder="0822-5838-7878">
+                </div>
+                <div class="cms-field">
+                    <label for="sPhoneIntl">Telepon (format internasional)</label>
+                    <input id="sPhoneIntl" type="text" maxlength="40" autocomplete="off" placeholder="+6282258387878">
+                </div>
+                <div class="cms-field">
+                    <label for="sWhatsapp">Nomor WhatsApp (tanpa + / spasi)</label>
+                    <input id="sWhatsapp" type="text" maxlength="20" autocomplete="off" placeholder="6285172222263">
+                </div>
+                <div class="cms-field">
+                    <label for="sEmail">Email</label>
+                    <input id="sEmail" type="email" maxlength="120" autocomplete="off">
+                </div>
+            </div>
+        </div>
+
+        <div class="cms-card">
+            <h2 class="cms-card-title">Media Sosial</h2>
+            <div class="cms-settings-grid">
+                <div class="cms-field">
+                    <label for="sFacebook">URL Facebook</label>
+                    <input id="sFacebook" type="url" maxlength="300" autocomplete="off" placeholder="https://www.facebook.com/...">
+                </div>
+                <div class="cms-field">
+                    <label for="sInstagram">URL Instagram</label>
+                    <input id="sInstagram" type="url" maxlength="300" autocomplete="off" placeholder="https://www.instagram.com/...">
+                </div>
+                <div class="cms-field cms-settings-full">
+                    <label for="sYoutube">URL YouTube</label>
+                    <input id="sYoutube" type="url" maxlength="300" autocomplete="off" placeholder="https://youtube.com/@...">
+                </div>
+                <span class="cms-hint">Kosongkan bila akun tidak dipakai; ikon media sosial otomatis disembunyikan.</span>
+            </div>
+        </div>
+
+        <div class="cms-card">
+            <h2 class="cms-card-title">SEO &amp; Analitik</h2>
+            <div class="cms-settings-grid">
+                <div class="cms-field cms-settings-full">
+                    <label for="sSeoTitle">Judul SEO Halaman Depan</label>
+                    <input id="sSeoTitle" type="text" maxlength="220" autocomplete="off">
+                    <span class="cms-hint">Disarankan 50–60 karakter. Ditampilkan pada tab browser dan hasil pencarian.</span>
+                </div>
+                <div class="cms-field cms-settings-full">
+                    <label for="sSeoDescription">Deskripsi SEO Halaman Depan</label>
+                    <textarea id="sSeoDescription" rows="3" maxlength="400"></textarea>
+                    <span class="cms-hint">Disarankan 120–160 karakter.</span>
+                </div>
+                <div class="cms-field">
+                    <label for="sSeoOgImage">Path / URL Gambar Open Graph</label>
+                    <input id="sSeoOgImage" type="text" maxlength="300" autocomplete="off" placeholder="/images/logo.png">
+                </div>
+                <div class="cms-field">
+                    <label for="sGoogleVerification">Kode Verifikasi Google Search Console</label>
+                    <input id="sGoogleVerification" type="text" maxlength="120" autocomplete="off" placeholder="isi hanya nilai content=...">
+                    <span class="cms-hint">Opsional. Environment variable <code>GOOGLE_SITE_VERIFICATION</code> (bila diisi) lebih diutamakan.</span>
+                </div>
+                <div class="cms-field">
+                    <label for="sGaId">Google Analytics 4 Measurement ID</label>
+                    <input id="sGaId" type="text" maxlength="20" autocomplete="off" placeholder="G-XXXXXXXXXX">
+                    <span class="cms-hint">Opsional. Environment variable <code>GA_MEASUREMENT_ID</code> (bila diisi) lebih diutamakan.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="cms-btn-row cms-settings-actions">
+            <button type="submit" class="btn btn-primary" id="settingsSaveBtn">
+                <i class="fas fa-save" aria-hidden="true"></i> Simpan Pengaturan
+            </button>
+            <span class="cms-hint" id="settingsShaHint"></span>
+        </div>
+    </form>
+</section>
+
+<%- include('partials/bottom') %>
