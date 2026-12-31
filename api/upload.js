@@ -7,7 +7,11 @@ const { putFile } = require('../lib/github');
 const { slugify } = require('../lib/sanitize');
 
 const MAX_IMAGE_BYTES = 3 * 1024 * 1024; // 3 MB
-const UPLOAD_DIR = 'assets/images/artikel/';
+const UPLOAD_DIRS = {
+    artikel: 'assets/images/artikel/',
+    galeri: 'assets/images/galeri/'
+};
+const UPLOAD_DIR = UPLOAD_DIRS.artikel;
 
 const TYPES = {
     'image/jpeg': 'jpg',
@@ -42,6 +46,8 @@ module.exports = withErrorHandling(async function handler(req, res) {
     const body = await getJsonBody(req);
     const filename = typeof body.filename === 'string' ? body.filename : '';
     const contentType = typeof body.contentType === 'string' ? body.contentType.toLowerCase().trim() : '';
+    const folder = typeof body.folder === 'string' && UPLOAD_DIRS[body.folder] ? body.folder : 'artikel';
+    const uploadDir = UPLOAD_DIRS[folder] || UPLOAD_DIR;
 
     let data = typeof body.data === 'string' ? body.data : '';
     if (!data) {
@@ -94,9 +100,9 @@ module.exports = withErrorHandling(async function handler(req, res) {
 
     const unique = Date.now().toString(36) + '-' + crypto.randomBytes(4).toString('hex');
     const name = baseNameWithoutExt(filename) + '-' + unique + '.' + ext;
-    const path = UPLOAD_DIR + name;
+    const path = uploadDir + name;
 
-    await putFile(path, buffer, 'Upload gambar: ' + name);
+    await putFile(path, buffer, 'Upload gambar ' + folder + ': ' + name);
 
     sendJson(res, 201, {
         ok: true,

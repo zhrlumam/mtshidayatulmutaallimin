@@ -35,6 +35,15 @@
                 </span>
             </a>
 
+            <nav class="cms-nav" id="cmsNav" aria-label="Menu CMS" hidden>
+                <button type="button" class="cms-nav-btn is-active" data-cms-view="dashboard">
+                    <i class="fas fa-newspaper" aria-hidden="true"></i> Artikel
+                </button>
+                <button type="button" class="cms-nav-btn" data-cms-view="gallery">
+                    <i class="fas fa-images" aria-hidden="true"></i> Galeri
+                </button>
+            </nav>
+
             <div class="cms-topbar-actions">
                 <a class="btn btn-outline-dark btn-sm" href="/" target="_blank" rel="noopener">
                     <i class="fas fa-globe" aria-hidden="true"></i> Lihat Situs
@@ -100,6 +109,25 @@
                 </div>
             </div>
 
+            <div class="cms-stats" aria-label="Ringkasan konten">
+                <div class="cms-stat">
+                    <span class="cms-stat-label">Total Artikel</span>
+                    <strong id="statTotalArtikel">0</strong>
+                </div>
+                <div class="cms-stat">
+                    <span class="cms-stat-label">Terbit</span>
+                    <strong id="statPublished">0</strong>
+                </div>
+                <div class="cms-stat">
+                    <span class="cms-stat-label">Draft</span>
+                    <strong id="statDraft">0</strong>
+                </div>
+                <div class="cms-stat">
+                    <span class="cms-stat-label">Gambar Galeri</span>
+                    <strong id="statGallery">0</strong>
+                </div>
+            </div>
+
             <div class="cms-alert cms-alert--error" id="dashAlert" role="alert" hidden></div>
 
             <div class="cms-card">
@@ -142,6 +170,97 @@
                     Klik <em>Tambah Artikel Baru</em> untuk membuat berita pertama, atau ubah filter pencarian.
                 </div>
                 <p class="search-status" id="dashLoading" hidden>Memuat artikel...</p>
+            </div>
+        </section>
+
+        <!-- ================= GALERI ================= -->
+        <section id="viewGallery" hidden>
+            <div class="cms-head">
+                <div>
+                    <span class="eyebrow">Galeri Kegiatan</span>
+                    <h1 class="section-title">Kelola Galeri Madrasah</h1>
+                    <p class="cms-muted" style="margin: 0;">Unggah dan kelola foto kegiatan. Gambar disimpan di
+                        repository GitHub pada folder <code>assets/images/galeri/</code> dan daftar galeri di
+                        <code>data/gallery.json</code>.</p>
+                </div>
+                <div class="cms-btn-row">
+                    <button type="button" class="btn btn-outline-dark btn-sm" id="galleryRefreshBtn">
+                        <i class="fas fa-sync-alt" aria-hidden="true"></i> Muat Ulang
+                    </button>
+                </div>
+            </div>
+
+            <div class="cms-alert cms-alert--error" id="galleryAlert" role="alert" hidden></div>
+
+            <div class="cms-card">
+                <h2 class="cms-card-title" id="galleryFormTitle">Tambah Gambar Galeri</h2>
+                <form id="galleryForm" class="cms-gallery-form" novalidate>
+                    <div class="cms-gallery-form-fields">
+                        <div class="cms-field">
+                            <label for="fGalleryJudul">Judul Gambar <span class="cms-req">*</span></label>
+                            <input id="fGalleryJudul" type="text" maxlength="160" placeholder="Contoh: Kegiatan Pramuka Sabtu Bersama" autocomplete="off">
+                        </div>
+                        <div class="cms-field">
+                            <label for="fGalleryKategori">Kategori</label>
+                            <input id="fGalleryKategori" type="text" maxlength="60" list="galleryKategoriOptions" placeholder="Kegiatan, Pramuka, Prestasi..." autocomplete="off">
+                            <datalist id="galleryKategoriOptions">
+                                <option value="Kegiatan"></option>
+                                <option value="Pramuka"></option>
+                                <option value="Prestasi"></option>
+                                <option value="Wisuda"></option>
+                                <option value="Keagamaan"></option>
+                            </datalist>
+                        </div>
+                        <div class="cms-field cms-gallery-form-desc">
+                            <label for="fGalleryDeskripsi">Deskripsi Singkat</label>
+                            <textarea id="fGalleryDeskripsi" maxlength="600" rows="3" placeholder="Keterangan singkat tentang foto kegiatan..."></textarea>
+                        </div>
+                        <div class="cms-field cms-gallery-form-desc">
+                            <label for="galleryImageBtn">Gambar <span class="cms-req">*</span></label>
+                            <input type="file" id="galleryImageInput" accept="image/jpeg,image/png,image/webp" hidden>
+                            <div class="cms-gallery-upload">
+                                <div class="cms-cover cms-cover--gallery" id="galleryPreview">
+                                    <div class="cms-cover-empty" id="galleryPreviewEmpty">
+                                        <i class="fas fa-image" aria-hidden="true"></i>
+                                        <span>Belum ada gambar</span>
+                                    </div>
+                                    <img id="galleryPreviewImg" alt="Preview gambar galeri" hidden>
+                                </div>
+                                <div class="cms-gallery-upload-side">
+                                    <button type="button" class="btn btn-outline-dark btn-sm" id="galleryImageBtn">
+                                        <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i> Pilih &amp; Unggah Gambar
+                                    </button>
+                                    <span class="cms-hint" id="galleryImageStatus">Format JPG/JPEG, PNG, atau WebP. Maksimal 3 MB.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cms-btn-row cms-gallery-form-actions">
+                        <button type="submit" class="btn btn-primary" id="gallerySaveBtn">
+                            <i class="fas fa-plus" aria-hidden="true"></i> <span id="gallerySaveLabel">Tambah ke Galeri</span>
+                        </button>
+                        <button type="button" class="btn btn-outline-dark" id="galleryCancelBtn" hidden>
+                            <i class="fas fa-times" aria-hidden="true"></i> Batal Edit
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="cms-card">
+                <div class="cms-toolbar">
+                    <div class="cms-search">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <label class="visually-hidden" for="gallerySearch">Cari gambar galeri</label>
+                        <input id="gallerySearch" type="search" placeholder="Cari judul, kategori, deskripsi..." autocomplete="off">
+                    </div>
+                    <span class="cms-muted cms-small" id="galleryCount" style="margin-left: auto;"></span>
+                </div>
+                <div class="cms-gallery-admin-grid" id="galleryList"></div>
+                <div class="article-empty" id="galleryEmpty" hidden>
+                    <strong>Belum ada gambar galeri</strong>
+                    Unggah foto kegiatan pertama melalui formulir di atas.
+                </div>
+                <p class="search-status" id="galleryLoading" hidden>Memuat galeri...</p>
             </div>
         </section>
 

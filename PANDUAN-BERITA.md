@@ -95,6 +95,20 @@ Jika ingin mencoba via HTTP lokal biasa, set `FORCE_SECURE_COOKIE=0` agar cookie
 > Setiap penyimpanan adalah commit ke repository GitHub. CMS mengirim `sha` file terbaru agar dua admin
 > yang menyimpan bersamaan tidak saling menimpa (akan muncul pesan konflik dan data dimuat ulang).
 
+### Galeri Kegiatan
+
+1. Di CMS, klik menu **Galeri** pada bilah navigasi atas (sebelah nama menu **Artikel**).
+2. Isi **Judul Gambar**, **Kategori** (boleh pilih dari daftar atau ketik kategori baru), dan **Deskripsi Singkat**.
+3. Klik **Pilih & Unggah Gambar** (JPG/JPEG/PNG/WebP, maks. 3 MB). Setelah muncul "berhasil diunggah", klik
+   **Tambah ke Galeri**. Data tersimpan di `data/gallery.json` dan gambar di `assets/images/galeri/`.
+4. Gunakan **Edit** pada kartu galeri untuk mengubah judul/kategori/deskripsi atau mengganti gambar, dan **Hapus**
+   untuk mengeluarkan item dari galeri. Pencarian dan tombol **Muat Ulang** tersedia di atas daftar.
+5. Foto galeri CMS otomatis tampil di halaman publik `/galeri` bersama galeri lama, dengan chip kategori baru,
+   filter, dan lightbox yang sama. Bila API gagal dimuat, galeri statis lama tetap tampil.
+
+> Sama seperti artikel, setiap perubahan galeri adalah commit ke GitHub dan memakai `sha` file terbaru
+> untuk mencegah dua admin saling menimpa.
+
 ### Gambar
 
 - Format: JPG/JPEG, PNG, WebP. Ukuran maksimal **3 MB**.
@@ -133,6 +147,24 @@ Jika ingin mencoba via HTTP lokal biasa, set `FORCE_SECURE_COOKIE=0` agar cookie
 - File `data/` diblokir dari akses publik melalui rewrite di `vercel.json`; website membaca artikel lewat
   API `/api/articles`.
 
+### Struktur Data `data/gallery.json`
+
+```json
+{
+  "items": [
+    {
+      "id": 1,
+      "judul": "Kegiatan Pramuka",
+      "deskripsi": "Latihan rutin setiap Sabtu.",
+      "kategori": "Pramuka",
+      "gambar": "assets/images/galeri/kegiatan-pramuka-xxxx.png",
+      "createdAt": "2026-12-31T01:00:00.000Z",
+      "updatedAt": "2026-12-31T01:00:00.000Z"
+    }
+  ]
+}
+```
+
 ---
 
 ## 4. Daftar API (Vercel Serverless Functions)
@@ -146,17 +178,21 @@ Jika ingin mencoba via HTTP lokal biasa, set `FORCE_SECURE_COOKIE=0` agar cookie
 | `/api/articles` | POST | **Admin** | Membuat artikel baru (draft/published). |
 | `/api/articles` | PUT | **Admin** | Memperbarui artikel, atau aksi cepat `{ id, action: "publish" \| "unpublish", sha }`. |
 | `/api/articles` | DELETE | **Admin** | Menghapus artikel (`?id=...&sha=...`). |
-| `/api/upload` | POST | **Admin** | Unggah gambar (JSON base64) ke `assets/images/artikel/`. |
+| `/api/gallery` | GET | Publik | Daftar item galeri (`items`, `total`). Bila login admin, menyertakan `sha` untuk penulisan. |
+| `/api/gallery` | POST | **Admin** | Menambah item galeri `{ judul, kategori, deskripsi, gambar, sha }`. `gambar` wajib berada di `assets/images/galeri/`. |
+| `/api/gallery` | PUT | **Admin** | Memperbarui item galeri `{ id, judul, kategori, deskripsi, gambar?, sha }`. |
+| `/api/gallery` | DELETE | **Admin** | Menghapus item galeri (`?id=...&sha=...`). |
+| `/api/upload` | POST | **Admin** | Unggah gambar (JSON base64) ke `assets/images/artikel/` (default) atau `assets/images/galeri/` bila `folder: "galeri"`. |
 | `/api/blocked` | ANY | Publik | Tujuan rewrite untuk menutup akses `/data/*` (mengembalikan 404). |
 
 Keamanan yang diterapkan:
 
 - Token GitHub hanya ada di environment server; tidak pernah dikirim ke frontend.
-- Semua operasi tulis (POST/PUT/DELETE artikel, upload) wajib sesi admin yang valid.
+- Semua operasi tulis (POST/PUT/DELETE artikel & galeri, upload) wajib sesi admin yang valid.
 - Cookie sesi ditandatangani HMAC-SHA256, `HttpOnly`, `SameSite=Lax`, `Secure` di HTTPS, berlaku 8 jam.
 - Pemeriksaan header `Origin` untuk permintaan tulis (perlindungan CSRF) + rate limit login.
 - HTML dari editor disanitasi di server dengan allowlist tag/atribut (script, iframe, `onerror`, `javascript:` dibuang).
-- Penulisan `data/artikel.json` memakai SHA file terbaru untuk mencegah konflik tulis.
+- Penulisan `data/artikel.json` dan `data/gallery.json` memakai SHA file terbaru untuk mencegah konflik tulis.
 
 ---
 
@@ -170,6 +206,8 @@ Keamanan yang diterapkan:
   konten Pengumuman/Agenda/Unduhan yang sudah ada. Artikel terbaru selalu di urutan atas, dengan tombol
   muat lebih banyak.
 - Halaman detail artikel lama (`artikel1.html` … `artikel8.html`, URL `/artikel1` … `/artikel8`) tetap utuh.
+- `galeri.html` + `js/pages.js`: galeri statis lama tetap utuh; item dari `/api/gallery` ditambahkan ke grid,
+  chip kategori baru dibuat otomatis, dan lightbox/filter bekerja untuk foto lama maupun foto CMS.
 
 ---
 

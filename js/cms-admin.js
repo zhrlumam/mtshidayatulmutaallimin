@@ -23,6 +23,7 @@
         viewDashboard: $("viewDashboard"),
         viewEditor: $("viewEditor"),
 
+        cmsNav: $("cmsNav"),
         cmsUserChip: $("cmsUserChip"),
         cmsUserChipName: $("cmsUserChipName"),
         cmsLogoutBtn: $("cmsLogoutBtn"),
@@ -44,6 +45,33 @@
         dashTableBody: $("dashTableBody"),
         dashEmpty: $("dashEmpty"),
         dashLoading: $("dashLoading"),
+
+        statTotalArtikel: $("statTotalArtikel"),
+        statPublished: $("statPublished"),
+        statDraft: $("statDraft"),
+        statGallery: $("statGallery"),
+
+        viewGallery: $("viewGallery"),
+        galleryAlert: $("galleryAlert"),
+        galleryRefreshBtn: $("galleryRefreshBtn"),
+        galleryForm: $("galleryForm"),
+        galleryFormTitle: $("galleryFormTitle"),
+        fGalleryJudul: $("fGalleryJudul"),
+        fGalleryKategori: $("fGalleryKategori"),
+        fGalleryDeskripsi: $("fGalleryDeskripsi"),
+        galleryImageBtn: $("galleryImageBtn"),
+        galleryImageInput: $("galleryImageInput"),
+        galleryImageStatus: $("galleryImageStatus"),
+        galleryPreviewImg: $("galleryPreviewImg"),
+        galleryPreviewEmpty: $("galleryPreviewEmpty"),
+        gallerySaveBtn: $("gallerySaveBtn"),
+        gallerySaveLabel: $("gallerySaveLabel"),
+        galleryCancelBtn: $("galleryCancelBtn"),
+        gallerySearch: $("gallerySearch"),
+        galleryCount: $("galleryCount"),
+        galleryList: $("galleryList"),
+        galleryEmpty: $("galleryEmpty"),
+        galleryLoading: $("galleryLoading"),
 
         editorBackBtn: $("editorBackBtn"),
         editorHeading: $("editorHeading"),
@@ -96,7 +124,13 @@
         sha: null,
         editingId: null,
         busy: false,
-        filter: { q: "", kategori: "", status: "" }
+        filter: { q: "", kategori: "", status: "" },
+        gallery: [],
+        gallerySha: null,
+        editingGalleryId: null,
+        galleryImagePath: "",
+        galleryBusy: false,
+        galleryFilter: { q: "" }
     };
 
     var selectedImg = null;
@@ -196,10 +230,22 @@
     /* ================= NAVIGASI TAMPILAN ================= */
 
     function showView(name) {
-        var views = { login: el.viewLogin, dashboard: el.viewDashboard, editor: el.viewEditor };
+        var views = {
+            login: el.viewLogin,
+            dashboard: el.viewDashboard,
+            gallery: el.viewGallery,
+            editor: el.viewEditor
+        };
         Object.keys(views).forEach(function (key) {
-            views[key].hidden = key !== name;
+            if (views[key]) views[key].hidden = key !== name;
         });
+        if (el.cmsNav) {
+            el.cmsNav.hidden = name === "login";
+            var active = name === "editor" ? "dashboard" : name;
+            Array.prototype.forEach.call(el.cmsNav.querySelectorAll("[data-cms-view]"), function (btn) {
+                btn.classList.toggle("is-active", btn.getAttribute("data-cms-view") === active);
+            });
+        }
     }
 
     /**
@@ -243,11 +289,21 @@
         setTimeout(function () { try { el.loginUsername.focus(); } catch (err) { /* abaikan */ } }, 60);
     }
 
+    function resetGalleryState() {
+        state.gallery = [];
+        state.gallerySha = null;
+        state.editingGalleryId = null;
+        state.galleryImagePath = "";
+        state.galleryBusy = false;
+        state.galleryFilter.q = "";
+    }
+
     function sessionExpired(message) {
         state.session = null;
         state.articles = [];
         state.sha = null;
         state.editingId = null;
+        resetGalleryState();
         showLogin(null, message || "Sesi Anda telah berakhir. Silakan masuk kembali.");
     }
 
@@ -265,7 +321,7 @@
         // Tampilkan dashboard lebih dulu agar admin tetap melihat isi CMS beserta
         // pesan kesalahan (mis. GITHUB_TOKEN belum diatur), bukan halaman kosong.
         showDashboard();
-        await loadArticles();
+        await Promise.all([loadArticles(), loadGallery(true)]);
         if (state.session) showDashboard();
     }
 
@@ -378,6 +434,20 @@
         } else {
             el.dashCount.textContent = "Menampilkan " + filtered.length + " dari " + total + " artikel";
         }
+        updateDashboardStats();
+    }
+
+    function updateDashboardStats() {
+        var published = 0;
+        var draft = 0;
+        state.articles.forEach(function (item) {
+            if (item && item.status === "published") published++;
+            else draft++;
+        });
+        if (el.statTotalArtikel) el.statTotalArtikel.textContent = String(state.articles.length);
+        if (el.statPublished) el.statPublished.textContent = String(published);
+        if (el.statDraft) el.statDraft.textContent = String(draft);
+        if (el.statGallery) el.statGallery.textContent = String(state.gallery.length);
     }
 
     async function refreshDashboardAfterConflict(err) {
@@ -760,7 +830,7 @@
         return "";
     }
 
-    function uploadImage(file) {
+    function uploadImage(file, folder) {
         return new Promise(function (resolve, reject) {
             var reader = new FileReader();
             reader.onerror = function () {
@@ -774,7 +844,7 @@
                     var res = await api("/api/upload", {
                         method: "POST",
                         headers: JSON_HEADERS,
-                        body: JSON.stringify({ filename: file.name, contentType: file.type, data: base64 })
+                        body: JSON.stringify({ filename: file.name, contentType: file.type, data: base64, folder: folder || "artikel" })
                     });
                     resolve(res);
                 } catch (err) {
@@ -895,6 +965,250 @@
         }
     }
 
+    /* ================= GALERI ================= */
+
+    function findGalleryItem(id) {
+        for (var i = 0; i < state.gallery.length; i++) {
+            if (String(state.gallery[i].id) === String(id)) return state.gallery[i];
+        }
+        return null;
+    }
+
+    async function loadGallery(silent) {
+        if (el.galleryLoading) el.galleryLoading.hidden = false;
+        try {
+            var data = await api("/api/gallery");
+            state.gallery = Array.isArray(data.items) ? data.items : [];
+            if (data.sha) state.gallerySha = data.sha;
+            renderGallery();
+            updateDashboardStats();
+            return true;
+        } catch (err) {
+            if (err.status === 401) {
+                sessionExpired("Sesi Anda telah berakhir. Silakan masuk kembali.");
+                return false;
+            }
+            if (!silent) {
+                showAlert(el.galleryAlert, err.message || "Gagal memuat data galeri.");
+                toast(err.message || "Gagal memuat data galeri.", "error");
+            }
+            return false;
+        } finally {
+            if (el.galleryLoading) el.galleryLoading.hidden = true;
+        }
+    }
+
+    function galleryMatches(item, q) {
+        if (!q) return true;
+        var haystack = [item.judul, item.kategori, item.deskripsi].join(" ").toLowerCase();
+        return haystack.indexOf(q) !== -1;
+    }
+
+    function buildGalleryCard(item) {
+        var img = item.gambar
+            ? '<img class="cms-gallery-admin-thumb" src="' + esc(item.gambar) + '" alt="' + esc(item.judul || "Gambar galeri") + '" loading="lazy" width="400" height="300">'
+            : '<div class="cms-gallery-admin-thumb cms-thumb--empty"><i class="fas fa-image" aria-hidden="true"></i></div>';
+        var desc = item.deskripsi ? '<p class="cms-gallery-admin-desc">' + esc(item.deskripsi) + "</p>" : "";
+        return (
+            '<article class="cms-gallery-admin-card">' +
+            img +
+            '<div class="cms-gallery-admin-body">' +
+            "<strong>" + esc(item.judul || "(Tanpa judul)") + "</strong>" +
+            '<div class="cms-gallery-admin-meta">' +
+            '<span class="cms-badge cms-badge--draft">' + esc(item.kategori || "Umum") + "</span>" +
+            "<span>" + esc(CMS.formatTanggal(item.createdAt)) + "</span>" +
+            "</div>" +
+            desc +
+            '<div class="cms-gallery-admin-actions">' +
+            '<button type="button" class="cms-action" data-gallery-action="edit" data-id="' + esc(item.id) + '"><i class="fas fa-pen" aria-hidden="true"></i> Edit</button>' +
+            '<button type="button" class="cms-action cms-action--danger" data-gallery-action="delete" data-id="' + esc(item.id) + '"><i class="fas fa-trash" aria-hidden="true"></i> Hapus</button>' +
+            "</div>" +
+            "</div>" +
+            "</article>"
+        );
+    }
+
+    function renderGallery() {
+        var q = String(state.galleryFilter.q || "").trim().toLowerCase();
+        var filtered = state.gallery.filter(function (item) { return galleryMatches(item, q); });
+
+        el.galleryList.innerHTML = filtered.map(buildGalleryCard).join("");
+        el.galleryEmpty.hidden = filtered.length !== 0;
+        if (state.gallery.length === 0) {
+            el.galleryCount.textContent = "";
+        } else if (filtered.length === state.gallery.length) {
+            el.galleryCount.textContent = state.gallery.length + " gambar";
+        } else {
+            el.galleryCount.textContent = "Menampilkan " + filtered.length + " dari " + state.gallery.length + " gambar";
+        }
+    }
+
+    function showGalleryPreview(path) {
+        if (path) {
+            el.galleryPreviewImg.src = path;
+            el.galleryPreviewImg.hidden = false;
+            el.galleryPreviewEmpty.hidden = true;
+        } else {
+            el.galleryPreviewImg.removeAttribute("src");
+            el.galleryPreviewImg.hidden = true;
+            el.galleryPreviewEmpty.hidden = false;
+        }
+    }
+
+    function resetGalleryForm() {
+        state.editingGalleryId = null;
+        state.galleryImagePath = "";
+        el.galleryForm.reset();
+        showGalleryPreview("");
+        el.galleryFormTitle.textContent = "Tambah Gambar Galeri";
+        el.gallerySaveLabel.textContent = "Tambah ke Galeri";
+        el.galleryCancelBtn.hidden = true;
+        el.galleryImageStatus.textContent = "Format JPG/JPEG, PNG, atau WebP. Maksimal 3 MB.";
+        el.galleryImageBtn.disabled = false;
+        el.galleryImageBtn.classList.remove("is-loading");
+    }
+
+    async function showGallery() {
+        hideAlert(el.galleryAlert);
+        showView("gallery");
+        renderGallery();
+        window.scrollTo(0, 0);
+        await loadGallery(false);
+    }
+
+    async function handleGalleryImage(file) {
+        hideAlert(el.galleryAlert);
+        var error = validateImageFile(file);
+        if (error) {
+            showAlert(el.galleryAlert, error);
+            return;
+        }
+        el.galleryImageBtn.disabled = true;
+        el.galleryImageBtn.classList.add("is-loading");
+        el.galleryImageStatus.textContent = "Mengunggah gambar ke GitHub... mohon tunggu.";
+        try {
+            var res = await uploadImage(file, "galeri");
+            state.galleryImagePath = res.path;
+            showGalleryPreview(res.path);
+            el.galleryImageStatus.textContent = "Gambar berhasil diunggah: " + res.path;
+            toast("Gambar galeri berhasil diunggah.", "success");
+        } catch (err) {
+            if (err.status === 401) { sessionExpired("Sesi Anda telah berakhir. Silakan masuk kembali."); return; }
+            el.galleryImageStatus.textContent = state.galleryImagePath
+                ? "Gambar saat ini: " + state.galleryImagePath
+                : "Format JPG/JPEG, PNG, atau WebP. Maksimal 3 MB.";
+            showAlert(el.galleryAlert, err.message || "Gagal mengunggah gambar galeri.");
+        } finally {
+            el.galleryImageBtn.disabled = false;
+            el.galleryImageBtn.classList.remove("is-loading");
+        }
+    }
+
+    function openGalleryEdit(id) {
+        var item = findGalleryItem(id);
+        if (!item) return;
+        hideAlert(el.galleryAlert);
+        state.editingGalleryId = item.id;
+        state.galleryImagePath = item.gambar || "";
+        el.fGalleryJudul.value = item.judul || "";
+        el.fGalleryKategori.value = item.kategori || "";
+        el.fGalleryDeskripsi.value = item.deskripsi || "";
+        showGalleryPreview(state.galleryImagePath);
+        el.galleryImageStatus.textContent = state.galleryImagePath
+            ? "Gambar saat ini: " + state.galleryImagePath + ". Pilih gambar baru untuk menggantinya."
+            : "Belum ada gambar. Unggah gambar terlebih dahulu.";
+        el.galleryFormTitle.textContent = "Edit Gambar Galeri";
+        el.gallerySaveLabel.textContent = "Simpan Perubahan";
+        el.galleryCancelBtn.hidden = false;
+        try { el.galleryForm.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { /* abaikan */ }
+        setTimeout(function () { try { el.fGalleryJudul.focus(); } catch (err) { /* abaikan */ } }, 80);
+    }
+
+    async function saveGallery(e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (state.galleryBusy) return;
+        hideAlert(el.galleryAlert);
+
+        var judul = el.fGalleryJudul.value.trim();
+        var kategori = el.fGalleryKategori.value.trim();
+        var deskripsi = el.fGalleryDeskripsi.value.trim();
+        var gambar = state.galleryImagePath;
+
+        if (!judul) {
+            showAlert(el.galleryAlert, "Judul gambar wajib diisi.");
+            try { el.fGalleryJudul.focus(); } catch (err) { /* abaikan */ }
+            return;
+        }
+        if (!gambar) {
+            showAlert(el.galleryAlert, "Unggah gambar terlebih dahulu sebelum menyimpan ke galeri.");
+            return;
+        }
+
+        var payload = {
+            judul: judul,
+            kategori: kategori,
+            deskripsi: deskripsi,
+            gambar: gambar,
+            sha: state.gallerySha
+        };
+        var isEdit = state.editingGalleryId != null;
+        if (isEdit) payload.id = state.editingGalleryId;
+
+        state.galleryBusy = true;
+        el.gallerySaveBtn.disabled = true;
+        el.gallerySaveBtn.classList.add("is-loading");
+        try {
+            var res = await api("/api/gallery", {
+                method: isEdit ? "PUT" : "POST",
+                headers: JSON_HEADERS,
+                body: JSON.stringify(payload)
+            });
+            if (res.sha) state.gallerySha = res.sha;
+            toast(res.message || "Galeri berhasil disimpan.", "success");
+            resetGalleryForm();
+            await loadGallery(true);
+        } catch (err) {
+            if (err.status === 401) { sessionExpired("Sesi Anda telah berakhir. Silakan masuk kembali."); return; }
+            if (err.status === 409) {
+                showAlert(el.galleryAlert, err.message || "Data galeri telah diubah admin lain. Data terbaru telah dimuat ulang, silakan coba lagi.");
+                resetGalleryForm();
+                await loadGallery(true);
+                return;
+            }
+            showAlert(el.galleryAlert, err.message || "Gagal menyimpan galeri.");
+        } finally {
+            state.galleryBusy = false;
+            el.gallerySaveBtn.disabled = false;
+            el.gallerySaveBtn.classList.remove("is-loading");
+        }
+    }
+
+    async function deleteGalleryItem(id) {
+        var item = findGalleryItem(id);
+        if (!item) return;
+        if (!window.confirm('Hapus gambar galeri "' + item.judul + '" dari daftar galeri? Tindakan ini tidak dapat dibatalkan.')) {
+            return;
+        }
+        hideAlert(el.galleryAlert);
+        try {
+            var res = await api("/api/gallery?id=" + encodeURIComponent(id) + "&sha=" + encodeURIComponent(state.gallerySha || ""), {
+                method: "DELETE"
+            });
+            if (res.sha) state.gallerySha = res.sha;
+            if (String(state.editingGalleryId) === String(id)) resetGalleryForm();
+            await loadGallery(true);
+            toast(res.message || "Item galeri berhasil dihapus.", "success");
+        } catch (err) {
+            if (err.status === 401) { sessionExpired("Sesi Anda telah berakhir. Silakan masuk kembali."); return; }
+            if (err.status === 409) {
+                showAlert(el.galleryAlert, err.message || "Data galeri telah diubah admin lain. Data terbaru telah dimuat ulang.");
+                await loadGallery(true);
+                return;
+            }
+            showAlert(el.galleryAlert, err.message || "Gagal menghapus item galeri.");
+        }
+    }
+
     /* ================= EVENT LISTENERS ================= */
 
     function bindEvents() {
@@ -943,9 +1257,53 @@
             state.articles = [];
             state.sha = null;
             state.editingId = null;
+            resetGalleryState();
+            resetGalleryForm();
             closePreview();
             showLogin(null);
             toast("Anda telah keluar.", "success");
+        });
+
+        /* ----- Navigasi menu CMS ----- */
+        if (el.cmsNav) {
+            el.cmsNav.addEventListener("click", function (e) {
+                var btn = e.target.closest("[data-cms-view]");
+                if (!btn) return;
+                var view = btn.getAttribute("data-cms-view");
+                if (view === "gallery") showGallery();
+                else showDashboard();
+            });
+        }
+
+        /* ----- Galeri ----- */
+        el.galleryRefreshBtn.addEventListener("click", function () {
+            hideAlert(el.galleryAlert);
+            loadGallery(false);
+        });
+        el.gallerySearch.addEventListener("input", function () {
+            state.galleryFilter.q = el.gallerySearch.value;
+            renderGallery();
+        });
+        el.galleryForm.addEventListener("submit", saveGallery);
+        el.galleryCancelBtn.addEventListener("click", function () {
+            hideAlert(el.galleryAlert);
+            resetGalleryForm();
+        });
+        el.galleryImageBtn.addEventListener("click", function () {
+            el.galleryImageInput.click();
+        });
+        el.galleryImageInput.addEventListener("change", function () {
+            var file = el.galleryImageInput.files && el.galleryImageInput.files[0];
+            el.galleryImageInput.value = "";
+            if (file) handleGalleryImage(file);
+        });
+        el.galleryList.addEventListener("click", function (e) {
+            var btn = e.target.closest("[data-gallery-action]");
+            if (!btn) return;
+            var action = btn.getAttribute("data-gallery-action");
+            var id = btn.getAttribute("data-id");
+            if (action === "edit") openGalleryEdit(id);
+            else if (action === "delete") deleteGalleryItem(id);
         });
 
         /* ----- Dashboard ----- */
@@ -1118,6 +1476,7 @@
 
     async function boot() {
         bindEvents();
+        el.cmsNav.hidden = true;
         el.cmsUserChip.hidden = true;
         el.cmsLogoutBtn.hidden = true;
         try {
