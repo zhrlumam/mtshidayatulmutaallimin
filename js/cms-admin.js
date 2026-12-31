@@ -262,8 +262,11 @@
         el.cmsUserChip.hidden = false;
         el.cmsLogoutBtn.hidden = false;
         hideAlert(el.loginError);
-        var ok = await loadArticles();
-        if (ok) showDashboard();
+        // Tampilkan dashboard lebih dulu agar admin tetap melihat isi CMS beserta
+        // pesan kesalahan (mis. GITHUB_TOKEN belum diatur), bukan halaman kosong.
+        showDashboard();
+        await loadArticles();
+        if (state.session) showDashboard();
     }
 
     /* ================= DATA & DASHBOARD ================= */
