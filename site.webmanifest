@@ -1,0 +1,21 @@
+{
+  "name": "MTs Hidayatul Muta'allimin",
+  "short_name": "MTs Hidayatul",
+  "description": "Website resmi MTs Hidayatul Muta'allimin.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#46022f",
+  "theme_color": "#46022f",
+  "icons": [
+    {
+      "src": "/images/logo.png",
+      "sizes": "any",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/logo.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 User-agent: *
 Allow: /
 
-Disallow: /artikel-template
+# Halaman admin CMS
 Disallow: /generator-artikel
+Disallow: /api/
 
 Sitemap: https://mtshidayatulmutaallimin.vercel.app/sitemap.xml
