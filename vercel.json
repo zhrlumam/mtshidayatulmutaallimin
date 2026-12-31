@@ -5,6 +5,14 @@
       "includeFiles": "views/**"
     }
   },
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/profil.html", "destination": "/profil", "permanent": true },
+    { "source": "/informasi.html", "destination": "/informasi", "permanent": true },
+    { "source": "/artikel.html", "destination": "/artikel", "permanent": true },
+    { "source": "/galeri.html", "destination": "/galeri", "permanent": true },
+    { "source": "/kontak.html", "destination": "/kontak", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/data/:path*",

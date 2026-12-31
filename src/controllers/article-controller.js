@@ -84,6 +84,12 @@ function buildFilterHtml(articles) {
 }
 
 async function listArtikel(req, res) {
+    // Kompatibilitas URL lama: /artikel?slug=... -> /artikel/:slug (SSR).
+    const legacySlug = typeof req.query.slug === 'string' ? req.query.slug.trim() : '';
+    if (legacySlug) {
+        return res.redirect(301, detailUrl(legacySlug));
+    }
+
     const site = res.locals.site;
     let published = [];
     try {

@@ -7,7 +7,7 @@
 
 const github = require('./github');
 const { sanitizeHtml } = require('../../lib/sanitize');
-const localData = require('../data/artikel.fallback.json');
+const localData = require('../fallback/artikel.fallback.json');
 
 const BULAN = [
     'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',

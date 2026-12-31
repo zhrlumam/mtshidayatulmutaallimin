@@ -1,2 +1,5 @@
 # Sumber data CMS hanya dibaca lewat GitHub API (server-side), tidak untuk hosting statis.
-data/
+/data/
+
+# Arsip halaman HTML lama yang sudah digantikan rute EJS (disimpan untuk rollback).
+/legacy-html/

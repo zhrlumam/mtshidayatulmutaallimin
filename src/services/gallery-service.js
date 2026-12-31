@@ -5,7 +5,7 @@
  */
 
 const github = require('./github');
-const localData = require('../data/gallery.fallback.json');
+const localData = require('../fallback/gallery.fallback.json');
 
 function sortItems(items) {
     return items.slice().sort(function (a, b) {

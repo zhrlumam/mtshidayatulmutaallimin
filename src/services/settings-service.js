@@ -6,7 +6,7 @@
  */
 
 const github = require('./github');
-const localDefaults = require('../data/settings.fallback.json');
+const localDefaults = require('../fallback/settings.fallback.json');
 const { cleanText } = require('../../lib/sanitize');
 const { HttpError } = require('../../lib/http');
 
