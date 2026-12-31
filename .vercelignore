@@ -1,0 +1,2 @@
+# Sumber data CMS hanya dibaca lewat GitHub API (server-side), tidak untuk hosting statis.
+data/
