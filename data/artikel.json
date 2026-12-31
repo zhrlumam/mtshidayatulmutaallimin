@@ -125,6 +125,20 @@
       "status": "published",
       "createdAt": "2026-12-31T07:05:07.230Z",
       "updatedAt": "2026-12-31T07:07:02.420Z"
+    },
+    {
+      "id": 10,
+      "slug": "pengumuman-madrasah",
+      "judul": "Pengumuman Madrasah",
+      "tanggal": "2026-01-01",
+      "kategori": "Pengumuman",
+      "penulis": "Admin Madrasah",
+      "gambar": "",
+      "ringkasan": "Ringkasan informasi pengumuman madrasah: pendaftaran PPDB, jadwal, agenda MATSAMA, kegiatan, wisuda, dan dokumen.",
+      "konten": "<p>Resmi: Pengumuman Madrasah</p>\n<p>Informasi Penerimaan Peserta Didik Baru (PPDB): Informasi resmi terkait pendaftaran peserta didik baru MTs Hidayatul Muta'allimin Bugoharjo dapat dilihat pada halaman PPDB.</p>\n<p>Jadwal Penilaian Akhir Tahun & Libur Semester: Jadwal lengkap ujian madrasah dan libur semester diinformasikan melalui wali kelas masing-masing dan papan pengumuman madrasah.</p>\n<p>Jadwal: Masa Ta'aruf Siswa Madrasah (MATSAMA), Tahun Ajaran Baru, 07.00 WIB – Selesai, di Lingkungan MTs Hidayatul Muta'allimin Bugoharjo (Akan Datang). Kegiatan pengenalan lingkungan madrasah, tata tertib, dan ekstrakurikuler bagi siswa baru.</p>\n<p>Wisuda Purna Siswa Kelas IX: Prosesi pelepasan siswa kelas IX yang telah menyelesai pendidikan di madrasah.</p>\n<p>Dokumen: Unduhan — Panduan & Informasi PPDB (Teks). Ringkasan informasi persyaratan dan alur pendaftaran peserta didik baru.</p>",
+      "status": "draft",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
     }
   ]
 }
