@@ -7,6 +7,19 @@
  */
 window.DATA_ARTIKEL = [
     {
+        "id": 8,
+        "judul": "LKKB MTs Hidayatul Muta'allimin Ikuti Lomba MAHASURA Season 2 di SMK NU 1 Karanggeneng",
+        "slug": "artikel8.html",
+        "tanggal": "2026-12-31",
+        "tanggalTampil": "31 Desember 2026",
+        "kategori": "Kegiatan",
+        "penulis": "Admin Madrasah",
+        "ringkasan": "Tim LKKB MTs Hidayatul Muta'allimin mengikuti Lomba MAHASURA Season 2 di SMK NU 1 Karanggeneng sebagai upaya mengembangkan kedisiplinan, kekompakan, keterampilan, dan jiwa kepemimpinan siswa.",
+        "foto": "images/home/artikel-8.jpg",
+        "alt": "LKKB MTs Hidayatul Muta'allimin Ikuti Lomba MAHASURA Season 2 di SMK NU 1 Karanggeneng",
+        "status": "published"
+    },
+    {
         id: 7,
         judul: "Pemanfaatan Teknologi Digital dalam Pembelajaran di Kelas MTs",
         slug: "/\artikel7",
