@@ -91,6 +91,31 @@
         });
     }
 
+    /**
+     * Fallback detail saat API belum/tidak tersedia (mis. Environment Variables
+     * GitHub belum diatur): pakai metadata artikel lama lalu ambil isi dari
+     * halaman statis lama (/artikelN.html) agar URL /artikel?slug=... tetap hidup.
+     */
+    function legacyDetail(slug) {
+        var key = String(slug || "").trim().toLowerCase();
+        var legacy = legacyPublished().filter(function (item) {
+            return item.slug.toLowerCase() === key;
+        })[0];
+        if (!legacy) return Promise.resolve(null);
+
+        return fetch("/" + legacy.slug + ".html", { cache: "no-store" }).then(function (response) {
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            return response.text();
+        }).then(function (html) {
+            var doc = new DOMParser().parseFromString(html, "text/html");
+            var prose = doc.querySelector(".article-prose");
+            if (prose) legacy.konten = prose.innerHTML;
+            return legacy;
+        }).catch(function () {
+            return null;
+        });
+    }
+
     function fetchDetail(slug) {
         return fetch("/api/articles?slug=" + encodeURIComponent(slug), {
             headers: { "Accept": "application/json" },
@@ -102,6 +127,8 @@
         }).then(function (data) {
             if (!data || !data.article) return null;
             return normalize(data.article);
+        }).catch(function () {
+            return legacyDetail(slug);
         });
     }
 
